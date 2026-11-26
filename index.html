@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Class Feedback — English Spur Online Training Academy</title>
+  <style>
+    :root {
+      --green-dark: #0f5132;
+      --green-main: #198754;
+      --green-soft: #eafaf1;
+      --green-border: #b7e4c7;
+      --amber: #f59e0b;
+      --bg: #f4f8f5;
+      --card: #ffffff;
+      --text: #14261d;
+      --muted: #52665b;
+      --danger: #dc2626;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b462a 0%, var(--green-dark) 52%, var(--green-main) 100%);
+      color: #fff;
+      padding: 18px 24px 22px;
+      box-shadow: var(--shadow);
+      border-bottom: 3px solid var(--amber);
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 12px;
+      padding: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #e2f8ec;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-feedback-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-feedback-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #92400e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .profile-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--green-main);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .field {
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: default;
+      font-weight: 600;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid #d1e7dd;
+      border-radius: 10px;
+      background: #f9fdfb;
+      cursor: pointer;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .radio-option:has(input:checked) {
+      background: var(--green-soft);
+      border-color: var(--green-main);
+      font-weight: 600;
+    }
+
+    .radio-option input[type="radio"] {
+      width: auto;
+      min-width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--green-main);
+      flex-shrink: 0;
+    }
+
+    .star-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 1px solid #d1e7dd;
+      border-radius: 999px;
+      background: #f9fdfb;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 0.88rem;
+    }
+
+    .star-pill:has(input:checked) {
+      background: #fef3c7;
+      border-color: var(--amber);
+    }
+
+    .star-pill input[type="radio"] {
+      width: auto;
+      accent-color: var(--amber);
+    }
+
+    .btn-submit {
+      width: 100%;
+      min-height: 46px;
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--green-dark);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      overflow-wrap: anywhere;
+    }
+
+    .error-msg {
+      color: var(--danger);
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    .success-box h2 {
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 14px 16px 16px;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand {
+        width: 100%;
+        gap: 11px;
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .brand-title {
+        font-size: 1.03rem;
+      }
+
+      .brand-sub {
+        font-size: 0.78rem;
+      }
+
+      .hero-feedback-badge {
+        padding: 6px 12px;
+        font-size: 0.76rem;
+      }
+
+      .container {
+        margin: 14px auto;
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 15px 13px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+
+      .profile-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+        gap: 12px;
+      }
+
+      .profile-avatar {
+        width: 56px;
+        height: 56px;
+      }
+
+      .grid-2 {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .section-title {
+        font-size: 0.94rem;
+      }
+
+      .radio-option {
+        padding: 10px 11px;
+        font-size: 0.85rem;
+      }
+
+      .star-row {
+        gap: 7px;
+      }
+
+      .star-pill {
+        padding: 7px 11px;
+        font-size: 0.82rem;
+      }
+
+      .btn-submit {
+        font-size: 0.94rem;
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="hero-inner">
+      <div class="brand">
+        <img src="logo.png" alt="English Spur Logo" onerror="this.style.display='none'" />
+        <div class="brand-info">
+          <div class="brand-title">English Spur Online Training Academy</div>
+          <div class="brand-sub">Daily Class Feedback Portal </div>
+        </div>
+      </div>
+
+      <div class="hero-feedback-badge" aria-label="Student Feedback">
+        <span class="hero-feedback-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="8" y1="9" x2="16" y2="9"></line>
+            <line x1="8" y1="13" x2="13" y2="13"></line>
+          </svg>
+        </span>
+        <span>Class Feedback</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="feedbackForm" class="card">
+      <div class="section-title">Enter Your Student Code</div>
+      <div class="field">
+        <label class="lbl" for="stuCodeInput">Student Code (Auto-fills your profile &amp; photo)</label>
+        <input type="text" id="stuCodeInput" list="studentCodeList" placeholder="Type or pick your Student Code (e.g. ES-101)" required />
+        <datalist id="studentCodeList"></datalist>
+        <div id="codeMatchStatus" class="status-msg"></div>
+      </div>
+
+      <div class="profile-banner">
+        <img id="previewStudentPhoto" class="profile-avatar" src="logo.png" alt="Student Photo" onerror="this.src='logo.png'" />
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="stuNameInput">Student Name</label>
+            <input type="text" id="stuNameInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="courseInput">Course Name</label>
+            <input type="text" id="courseInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="batchInput">Batch / One-on-One</label>
+            <input type="text" id="batchInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="classDateDisplay">Class Date (Auto)</label>
+            <input type="text" id="classDateDisplay" readonly required />
+            <input type="hidden" id="classDateInput" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="classTimeDisplay">Current Time (Auto)</label>
+            <input type="text" id="classTimeDisplay" readonly required />
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="topicSelectOrInput">Today's Class Topic</label>
+        <input type="text" id="topicSelectOrInput" list="scheduledTopicsList" placeholder="Auto-filled or select scheduled topic" required />
+        <datalist id="scheduledTopicsList"></datalist>
+      </div>
+
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;" />
+
+      <div class="section-title">1. আজকের ক্লাস ওভারঅল কেমন লাগলো? (Overall Class Experience)</div>
+      <div id="level1Options" class="radio-group field"></div>
+
+      <div class="section-title">2. আজকের টপিক বা টপিকস কেমন বুঝতে পেরেছ? (Topic Understanding)</div>
+      <div id="level2Options" class="radio-group field"></div>
+
+      <div class="section-title">3. আজকে শোভন স্যার তোমাকে ক্লাসরুমে কতটা সাহায্য করেছেন? (Shovan Sir's Classroom Help)</div>
+      <div id="level3Options" class="radio-group field"></div>
+
+      <div class="section-title">4. আজকের টপিক তুমি অন্য কাউকে বোঝাতে পারবে কি? (Ability to Explain to Others)</div>
+      <div id="level4Options" class="radio-group field"></div>
+
+      <div class="section-title">5. একজন স্টুডেন্ট হিসেবে ইংলিশ স্পার-এর সিস্টেম তোমার কেমন লাগে? (English Spur System)</div>
+      <div id="level5Options" class="radio-group field"></div>
+
+      <div class="section-title">6. তুমি কতগুলো স্টার দেবে? (Star Rating)</div>
+      <div id="starOptions" class="star-row field"></div>
+
+      <button type="submit" id="submitBtn" class="btn-submit">Submit Class Feedback</button>
+      <div id="formStatus" class="status-msg"></div>
+    </form>
+
+    <div id="thankYouCard" class="card success-box hidden">
+      <h2>ধন্যবাদ! Feedback Submitted</h2>
+      <p style="color:var(--muted); margin:8px 0 16px;">Your response has been saved in English with date and time.</p>
+      <button type="button" id="submitAnotherBtn" class="btn-submit" style="max-width:260px;">Submit Another Response</button>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAoFvivxrzSisV46hD1VjnYeiFViYElBMg",
+      authDomain: "student-feed-back.firebaseapp.com",
+      projectId: "student-feed-back",
+      storageBucket: "student-feed-back.firebasestorage.app",
+      messagingSenderId: "724216579693",
+      appId: "1:724216579693:web:c21808aee8c0825ea52164"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const FALLBACK_TEMPLATE = {
+      level1Options: [
+        "আজকের ক্লাস ওভারঅল অসাধারণ লেগেছে / Today's class overall felt extraordinary",
+        "আজকের ক্লাস বেশ ভালো লেগেছে / Today's class felt very good",
+        "আজকের ক্লাস ভালো লেগেছে / Today's class felt good"
+      ],
+      level2Options: [
+        "আজকের টপিক খুব ভালোভাবে বুঝতে পেরেছি / Understood today's topic very well",
+        "আজকের টপিক মোটামুটি বুঝতে পেরেছি / Understood today's topic fairly well",
+        "এই বিষয়ে আরও প্র্যাকটিস দরকার / Need more practice on this topic"
+      ],
+      level3Options: [
+        "শোভন স্যার ক্লাসরুমে দারুণভাবে সাহায্য করেছেন / Shovan Sir helped wonderfully in class",
+        "শোভন স্যার প্রতিটি প্রশ্ন ধৈর্য ধরে বুঝিয়েছেন / Shovan Sir patiently explained every question"
+      ],
+      level4Options: [
+        "হ্যাঁ, আজকের টপিক আমি অন্য কাউকে বোঝাতে পারব / Yes, I can explain today's topic to someone else",
+        "আরেকটু অনুশীলন করলে অন্যকে বোঝাতে পারব / With a little more practice, I can explain to others"
+      ],
+      level5Options: [
+        "ইংলিশ স্পার-এর সিস্টেম একজন স্টুডেন্ট হিসেবে আমার খুব ভালো লাগে / As a student, I really like English Spur's system",
+        "ইংলিশ স্পার-এর শেখানোর পদ্ধতি দারুণ গোছানো / English Spur's teaching system is well structured"
+      ],
+      starOptions: [5, 4, 3, 2, 1]
+    };
+
+    let registeredStudents = [];
+    let scheduledTopics = [];
+    let matchedStudentPhoto = "";
+
+    const dateInput = document.getElementById("classDateInput");
+    const dateDisplay = document.getElementById("classDateDisplay");
+    const timeDisplay = document.getElementById("classTimeDisplay");
+
+    function getLocalIsoDate(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getLocalFormattedDate(d = new Date()) {
+      const day = String(d.getDate()).padStart(2, "0");
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const y = d.getFullYear();
+      return `${day}-${m}-${y}`;
+    }
+
+    function updateLiveDateTime() {
+      const now = new Date();
+      const prevIso = dateInput.value;
+      const currentIso = getLocalIsoDate(now);
+      dateInput.value = currentIso;
+      dateDisplay.value = getLocalFormattedDate(now);
+      timeDisplay.value = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      if (prevIso && prevIso !== currentIso) {
+        refreshTopicSuggestions();
+      }
+    }
+
+    updateLiveDateTime();
+    setInterval(updateLiveDateTime, 1000);
+
+    renderLevelRadios(FALLBACK_TEMPLATE);
+
+    function extractEnglishValue(rawText) {
+      if (!rawText) return "";
+      if (rawText.includes(" / ")) {
+        return rawText.split(" / ").slice(1).join(" / ").trim();
+      }
+      return rawText.trim();
+    }
+
+    onSnapshot(collection(db, "english_spur_students"), (snap) => {
+      registeredStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const dl = document.getElementById("studentCodeList");
+      dl.innerHTML = registeredStudents
+        .map((s) => `<option value="${esc(s.code)}">${esc(s.name)} — ${esc(s.course)}</option>`)
+        .join("");
+      applyStudentCodeMatch();
+    });
+
+    document.getElementById("stuCodeInput").addEventListener("input", applyStudentCodeMatch);
+
+    function applyStudentCodeMatch() {
+      const codeVal = document.getElementById("stuCodeInput").value.trim().toUpperCase();
+      const statusEl = document.getElementById("codeMatchStatus");
+      const found = registeredStudents.find((s) => String(s.code || "").toUpperCase() === codeVal);
+
+      if (found) {
+        document.getElementById("stuNameInput").value = found.name || "";
+        document.getElementById("courseInput").value = found.course || "";
+        document.getElementById("batchInput").value = `${found.mode || "Batch"} — ${found.batch || ""}`.replace(/^ — | — $/g, "");
+        matchedStudentPhoto = found.photoUrl || "";
+        document.getElementById("previewStudentPhoto").src = matchedStudentPhoto || "logo.png";
+        statusEl.textContent = `Code matched: ${found.name}`;
+        statusEl.classList.remove("error-msg");
+        refreshTopicSuggestions();
+      } else {
+        document.getElementById("stuNameInput").value = "";
+        document.getElementById("courseInput").value = "";
+        document.getElementById("batchInput").value = "";
+        matchedStudentPhoto = "";
+        document.getElementById("previewStudentPhoto").src = "logo.png";
+        statusEl.textContent = codeVal ? "Student code not found in pre-registered list." : "";
+        statusEl.classList.toggle("error-msg", Boolean(codeVal));
+      }
+    }
+
+    onSnapshot(query(collection(db, "english_spur_topics"), orderBy("date", "desc")), (snap) => {
+      scheduledTopics = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      refreshTopicSuggestions();
+    });
+
+    function refreshTopicSuggestions() {
+      const selDate = dateInput.value;
+      const selCourse = document.getElementById("courseInput").value;
+      const matching = scheduledTopics.filter((t) =>
+        (!selDate || t.date === selDate) || (selCourse && t.course === selCourse)
+      );
+      const list = matching.length ? matching : scheduledTopics;
+      const dl = document.getElementById("scheduledTopicsList");
+      dl.innerHTML = list.map((t) => `<option value="${esc(t.topic)}">${esc(t.date)} — ${esc(t.course)}</option>`).join("");
+      const exactToday = scheduledTopics.find((t) => t.date === selDate && (!selCourse || t.course === selCourse));
+      if (exactToday) {
+        document.getElementById("topicSelectOrInput").value = exactToday.topic;
+      }
+    }
+
+    onSnapshot(collection(db, "english_spur_templates"), (snap) => {
+      if (snap.empty) return;
+      const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const active = all.find((t) => t.active) || all[0];
+      if (active) renderLevelRadios(active);
+    });
+
+    function renderLevelRadios(tpl) {
+      const buildGroup = (containerId, name, opts) => {
+        const el = document.getElementById(containerId);
+        const list = Array.isArray(opts) && opts.length ? opts : ["Good"];
+        el.innerHTML = list.map((opt, idx) => `
+          <label class="radio-option">
+            <input type="radio" name="${name}" value="${esc(opt)}" ${idx === 0 ? "required" : ""} />
+            <span>${esc(opt)}</span>
+          </label>
+        `).join("");
+      };
+
+      buildGroup("level1Options", "level1", tpl.level1Options);
+      buildGroup("level2Options", "level2", tpl.level2Options);
+      buildGroup("level3Options", "level3", tpl.level3Options);
+      buildGroup("level4Options", "level4", tpl.level4Options);
+      buildGroup("level5Options", "level5", tpl.level5Options);
+
+      const starEl = document.getElementById("starOptions");
+      const stars = Array.isArray(tpl.starOptions) && tpl.starOptions.length ? tpl.starOptions : [5, 4, 3, 2, 1];
+      starEl.innerHTML = stars.map((num, idx) => `
+        <label class="star-pill">
+          <input type="radio" name="stars" value="${num}" ${idx === 0 ? "required" : ""} />
+          <span>${"★".repeat(Number(num))} (${num})</span>
+        </label>
+      `).join("");
+    }
+
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const statusEl = document.getElementById("formStatus");
+      statusEl.textContent = "";
+      statusEl.classList.remove("error-msg");
+
+      const studentName = document.getElementById("stuNameInput").value.trim();
+      const studentCode = document.getElementById("stuCodeInput").value.trim().toUpperCase();
+      if (!studentName) {
+        statusEl.textContent = "Please enter a valid pre-registered Student Code first.";
+        statusEl.classList.add("error-msg");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const getChecked = (name) => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : "";
+      };
+
+      const l1Raw = getChecked("level1");
+      const l2Raw = getChecked("level2");
+      const l3Raw = getChecked("level3");
+      const l4Raw = getChecked("level4");
+      const l5Raw = getChecked("level5");
+
+      const now = new Date();
+      const currentIsoDate = getLocalIsoDate(now);
+      const payload = {
+        studentCode,
+        studentName,
+        course: document.getElementById("courseInput").value.trim(),
+        batch: document.getElementById("batchInput").value.trim(),
+        photoUrl: matchedStudentPhoto || "",
+        date: currentIsoDate,
+        time: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }),
+        submittedAt: now.toLocaleString("en-IN"),
+        topic: document.getElementById("topicSelectOrInput").value.trim(),
+        level1: extractEnglishValue(l1Raw),
+        level2: extractEnglishValue(l2Raw),
+        level3: extractEnglishValue(l3Raw),
+        level4: extractEnglishValue(l4Raw),
+        level5: extractEnglishValue(l5Raw),
+        level1English: extractEnglishValue(l1Raw),
+        level2English: extractEnglishValue(l2Raw),
+        level3English: extractEnglishValue(l3Raw),
+        level4English: extractEnglishValue(l4Raw),
+        level5English: extractEnglishValue(l5Raw),
+        stars: Number(getChecked("stars") || 5),
+        publishedToDailyPost: false
+      };
+
+      try {
+        await addDoc(collection(db, "english_spur_feedbacks"), payload);
+        document.getElementById("feedbackForm").classList.add("hidden");
+        document.getElementById("thankYouCard").classList.remove("hidden");
+      } catch (err) {
+        statusEl.textContent = "Submission failed: " + err.message;
+        statusEl.classList.add("error-msg");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Class Feedback";
+      }
+    });
+
+    document.getElementById("submitAnotherBtn").addEventListener("click", () => {
+      document.getElementById("feedbackForm").reset();
+      updateLiveDateTime();
+      document.getElementById("previewStudentPhoto").src = "logo.png";
+      document.getElementById("thankYouCard").classList.add("hidden");
+      document.getElementById("feedbackForm").classList.remove("hidden");
+    });
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
