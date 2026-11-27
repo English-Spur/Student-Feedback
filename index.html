@@ -20,7 +20,7 @@
       --shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
     }
 
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -447,6 +447,10 @@
             <input type="text" id="stuNameInput" placeholder="Auto-filled from code" readonly required />
           </div>
           <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="stuCategoryInput">Student Category</label>
+            <input type="text" id="stuCategoryInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
             <label class="lbl" for="courseInput">Course Name</label>
             <input type="text" id="courseInput" placeholder="Auto-filled from code" readonly required />
           </div>
@@ -608,7 +612,7 @@
       registeredStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       const dl = document.getElementById("studentCodeList");
       dl.innerHTML = registeredStudents
-        .map((s) => `<option value="${esc(s.code)}">${esc(s.name)} — ${esc(s.course)}</option>`)
+        .map((s) => `<option value="${esc(s.code)}">${esc(s.name)} — ${esc(s.category || "ES Registered")} — ${esc(s.course)}</option>`)
         .join("");
       applyStudentCodeMatch();
     });
@@ -621,16 +625,19 @@
       const found = registeredStudents.find((s) => String(s.code || "").toUpperCase() === codeVal);
 
       if (found) {
+        const categoryVal = found.category || "ES Registered";
         document.getElementById("stuNameInput").value = found.name || "";
+        document.getElementById("stuCategoryInput").value = categoryVal;
         document.getElementById("courseInput").value = found.course || "";
         document.getElementById("batchInput").value = `${found.mode || "Batch"} — ${found.batch || ""}`.replace(/^ — | — $/g, "");
         matchedStudentPhoto = found.photoUrl || "";
         document.getElementById("previewStudentPhoto").src = matchedStudentPhoto || "logo.png";
-        statusEl.textContent = `Code matched: ${found.name}`;
+        statusEl.textContent = `Code matched: ${found.name} (${categoryVal})`;
         statusEl.classList.remove("error-msg");
         refreshTopicSuggestions();
       } else {
         document.getElementById("stuNameInput").value = "";
+        document.getElementById("stuCategoryInput").value = "";
         document.getElementById("courseInput").value = "";
         document.getElementById("batchInput").value = "";
         matchedStudentPhoto = "";
@@ -729,6 +736,7 @@
       const payload = {
         studentCode,
         studentName,
+        studentCategory: document.getElementById("stuCategoryInput").value.trim() || "ES Registered",
         course: document.getElementById("courseInput").value.trim(),
         batch: document.getElementById("batchInput").value.trim(),
         photoUrl: matchedStudentPhoto || "",
