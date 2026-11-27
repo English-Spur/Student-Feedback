@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — English Spur Online Training Academy</title>
+  <title>Daily Class Feedback — English Spur Online Training Academy</title>
   <style>
     :root {
       --green-dark: #0f5132;
@@ -11,877 +11,508 @@
       --green-soft: #eafaf1;
       --green-border: #b7e4c7;
       --amber: #f59e0b;
-      --amber-dark: #b45309;
       --bg: #f4f8f5;
       --card: #ffffff;
       --text: #14261d;
       --muted: #52665b;
       --danger: #dc2626;
-      --radius: 14px;
+      --radius: 16px;
       --shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
     }
 
-    * {
+- {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
-    body {
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
     }
 
     .topbar {
-      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      background: linear-gradient(135deg, #0b462a 0%, var(--green-dark) 52%, var(--green-main) 100%);
       color: #fff;
-      padding: 14px 24px;
+      padding: 18px 24px 22px;
+      box-shadow: var(--shadow);
+      border-bottom: 3px solid var(--amber);
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: var(--shadow);
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
     }
 
     .brand img {
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       object-fit: contain;
       background: #fff;
-      border-radius: 10px;
-      padding: 4px;
+      border-radius: 12px;
+      padding: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .brand-title {
-      font-size: 1.1rem;
+      font-size: 1.18rem;
       font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
     }
 
     .brand-sub {
-      font-size: 0.8rem;
-      opacity: 0.9;
+      font-size: 0.85rem;
+      color: #e2f8ec;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
     }
 
-    .top-actions {
-      display: flex;
+    .hero-feedback-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
+      gap: 8px;
       background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 9px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: 0.18s ease;
-    }
-
-    .btn-primary {
-      background: var(--green-main);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--green-dark);
-    }
-
-    .btn-amber {
-      background: var(--amber);
-      color: #1f1600;
-    }
-
-    .btn-amber:hover {
-      background: #d97706;
-      color: #fff;
-    }
-
-    .btn-use {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-      padding: 4px 10px;
-      font-size: 0.76rem;
-      border-radius: 7px;
+    .hero-feedback-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fef3c7;
+      color: #92400e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .btn-use:hover {
-      background: #198754;
-      color: #fff;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-    }
-
-    .btn-outline:hover {
-      background: var(--green-soft);
-    }
-
-    .btn-warn-soft {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-    }
-
-    .btn-light {
-      background: #fff;
-      color: var(--green-dark);
-    }
-
-    .btn-danger {
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .action-btns {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .container {
-      max-width: 1240px;
-      margin: 24px auto;
-      padding: 0 18px;
+      max-width: 820px;
+      margin: 22px auto;
+      padding: 0 16px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--green-border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .login-box {
-      max-width: 420px;
-      margin: 60px auto;
-    }
-
-    .login-box h2 {
-      color: var(--green-dark);
-      margin-bottom: 6px;
-    }
-
-    .login-box p {
-      color: var(--muted);
-      font-size: 0.9rem;
+    .profile-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 14px;
       margin-bottom: 16px;
     }
 
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .profile-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--green-main);
+      background: #fff;
+      flex-shrink: 0;
     }
 
-    .password-wrap input {
-      padding-right: 68px;
-    }
-
-    .toggle-pass-btn {
-      position: absolute;
-      right: 8px;
-      background: #eef6f1;
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      padding: 4px 9px;
-      font-size: 0.75rem;
+    .section-title {
+      font-size: 1rem;
       font-weight: 700;
-      border-radius: 6px;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
     }
 
-    .toggle-pass-btn:hover {
-      background: var(--green-soft);
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
     }
 
     .field {
       margin-bottom: 14px;
+      min-width: 0;
     }
 
-    label {
+    label.lbl {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--green-dark);
       margin-bottom: 5px;
     }
 
-    input, select, textarea {
+    input, select {
       width: 100%;
-      padding: 9px 12px;
+      min-width: 0;
+      padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 9px;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       background: #fff;
       color: var(--text);
     }
 
-    input:focus, select:focus, textarea:focus {
+    input[readonly] {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: default;
+      font-weight: 600;
+    }
+
+    input:focus, select:focus {
       outline: none;
       border-color: var(--green-main);
       box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
     }
 
-    .tabs {
+    .radio-group {
       display: flex;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
     }
 
-    .tab-btn {
-      background: #fff;
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      padding: 9px 16px;
-      border-radius: 999px;
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid #d1e7dd;
+      border-radius: 10px;
+      background: #f9fdfb;
+      cursor: pointer;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
     }
 
-    .tab-btn.active {
-      background: var(--green-main);
-      color: #fff;
-      border-color: var(--green-main);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .course-manager-box {
+    .radio-option:has(input:checked) {
       background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 18px;
+      border-color: var(--green-main);
+      font-weight: 600;
     }
 
-    .course-row {
+    .radio-option input[type="radio"] {
+      width: auto;
+      min-width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--green-main);
+      flex-shrink: 0;
+    }
+
+    .star-row {
       display: flex;
       gap: 10px;
-      align-items: flex-end;
       flex-wrap: wrap;
     }
 
-    .course-row .field {
-      flex: 1;
-      min-width: 240px;
-      margin-bottom: 0;
-    }
-
-    .course-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .course-chip {
-      background: #fff;
-      border: 1px solid var(--green-border);
-      color: var(--green-dark);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
+    .star-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .course-chip button {
-      background: transparent;
-      color: var(--danger);
-      padding: 0 3px;
-      font-size: 0.9rem;
-      line-height: 1;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: middle;
-    }
-
-    th {
-      background: var(--green-soft);
-      color: var(--green-dark);
-      font-weight: 700;
-    }
-
-    .avatar-sm {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--green-border);
-      background: var(--green-soft);
-    }
-
-    .edit-modal-panel {
-      background: #f0fdf4;
-      border: 2px solid var(--green-main);
-      border-radius: 14px;
-      padding: 18px;
-      margin-top: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .feedback-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 20px;
-      margin-top: 18px;
-    }
-
-    .fb-card {
-      background: #ffffff;
+      padding: 8px 14px;
       border: 1px solid #d1e7dd;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 26px rgba(15, 81, 50, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .fb-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #eef2f0;
-    }
-
-    .fb-student-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .fb-photo {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--green-main);
-    }
-
-    .fb-course-sub {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--green-dark);
-    }
-
-    .fb-cat-tag {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      vertical-align: middle;
-    }
-
-    .fb-meta-row {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .fb-levels {
-      font-size: 0.84rem;
       background: #f9fdfb;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .main-review-highlight {
-      background: #fffbeb;
-      border: 2px solid var(--amber);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
-    }
-
-    .main-review-badge {
-      display: inline-block;
-      background: var(--amber);
-      color: #1f1600;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .main-review-textarea {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #fcd34d;
-      border-radius: 8px;
-      padding: 9px 11px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--amber);
       font-size: 0.88rem;
-      font-style: italic;
-      color: #1e293b;
-      resize: vertical;
     }
 
-    .ten-options-box {
-      margin-top: 10px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px 12px;
-      max-height: 240px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+    .star-pill:has(input:checked) {
+      background: #fef3c7;
+      border-color: var(--amber);
     }
 
-    .ten-option-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 0.8rem;
-      color: #334155;
+    .star-pill input[type="radio"] {
+      width: auto;
+      accent-color: var(--amber);
     }
 
-    .ten-option-text {
-      flex: 1;
-      line-height: 1.4;
-    }
-
-    .published-pill {
-      background: #dcfce7;
-      color: #166534;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    .btn-submit {
+      width: 100%;
+      min-height: 46px;
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 1rem;
       font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s ease;
     }
 
-    .draft-pill {
-      background: #f1f5f9;
-      color: #475569;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .template-item {
-      border: 1px solid var(--green-border);
-      background: #f9fdfb;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .template-item.is-active {
-      border: 2px solid var(--green-main);
-      background: #f0fdf4;
-    }
-
-    .template-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .active-pill {
-      background: #dcfce7;
-      color: #166534;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      margin-left: 6px;
+    .btn-submit:hover {
+      background: var(--green-dark);
     }
 
     .status-msg {
       margin-top: 10px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--green-dark);
+      overflow-wrap: anywhere;
     }
 
     .error-msg {
       color: var(--danger);
-      background: #fee2e2;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid #fecaca;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    .success-box h2 {
+      color: var(--green-dark);
+      margin-bottom: 8px;
     }
 
     .hidden {
       display: none !important;
     }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 14px 16px 16px;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .brand {
+        width: 100%;
+        gap: 11px;
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .brand-title {
+        font-size: 1.03rem;
+      }
+
+      .brand-sub {
+        font-size: 0.78rem;
+      }
+
+      .hero-feedback-badge {
+        padding: 6px 12px;
+        font-size: 0.76rem;
+      }
+
+      .container {
+        margin: 14px auto;
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 15px 13px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+
+      .profile-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px;
+        gap: 12px;
+      }
+
+      .profile-avatar {
+        width: 56px;
+        height: 56px;
+      }
+
+      .grid-2 {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .section-title {
+        font-size: 0.94rem;
+      }
+
+      .radio-option {
+        padding: 10px 11px;
+        font-size: 0.85rem;
+      }
+
+      .star-row {
+        gap: 7px;
+      }
+
+      .star-pill {
+        padding: 7px 11px;
+        font-size: 0.82rem;
+      }
+
+      .btn-submit {
+        font-size: 0.94rem;
+        padding: 12px 14px;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <img src="logo.png" alt="English Spur Logo" onerror="this.style.display='none'" />
-      <div>
-        <div class="brand-title">English Spur Online Training Academy</div>
-        <div class="brand-sub">Trainer &amp; Admin Control Panel — শোভন কাপড়ী</div>
+    <div class="hero-inner">
+      <div class="brand">
+        <img src="logo.png" alt="English Spur Logo" onerror="this.style.display='none'" />
+        <div class="brand-info">
+          <div class="brand-title">English Spur Online Training Academy</div>
+          <div class="brand-sub">Daily Class Feedback Portal </div>
+        </div>
+      </div>
+
+      <div class="hero-feedback-badge" aria-label="Student Feedback">
+        <span class="hero-feedback-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="8" y1="9" x2="16" y2="9"></line>
+            <line x1="8" y1="13" x2="13" y2="13"></line>
+          </svg>
+        </span>
+        <span>Class Feedback</span>
       </div>
     </div>
-    <div class="top-actions" id="authHeaderActions"></div>
   </header>
 
-  <section id="loginView" class="container">
-    <div class="card login-box">
-      <h2>Admin Login</h2>
-      <p>Sign in with your Firebase Authentication credentials to manage students, topics, templates, and daily post cards.</p>
-      <form id="loginForm">
-        <div class="field">
-          <label for="adminEmail">Email</label>
-          <input type="email" id="adminEmail" placeholder="Enter your admin email" required />
-        </div>
-        <div class="field">
-          <label for="adminPassword">Password</label>
-          <div class="password-wrap">
-            <input type="password" id="adminPassword" placeholder="Enter your Firebase password" required />
-            <button type="button" id="togglePasswordBtn" class="toggle-pass-btn" aria-label="Show or hide password">Show</button>
+  <main class="container">
+    <form id="feedbackForm" class="card">
+      <div class="section-title">Enter Your Student Code</div>
+      <div class="field">
+        <label class="lbl" for="stuCodeInput">Student Code (Auto-fills your profile &amp; photo)</label>
+        <input type="text" id="stuCodeInput" list="studentCodeList" placeholder="Type or pick your Student Code (e.g. ES-101)" required />
+        <datalist id="studentCodeList"></datalist>
+        <div id="codeMatchStatus" class="status-msg"></div>
+      </div>
+
+      <div class="profile-banner">
+        <img id="previewStudentPhoto" class="profile-avatar" src="logo.png" alt="Student Photo" onerror="this.src='logo.png'" />
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="stuNameInput">Student Name</label>
+            <input type="text" id="stuNameInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="stuCategoryInput">Student Category</label>
+            <input type="text" id="stuCategoryInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="courseInput">Course Name</label>
+            <input type="text" id="courseInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="batchInput">Batch / One-on-One</label>
+            <input type="text" id="batchInput" placeholder="Auto-filled from code" readonly required />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="classDateDisplay">Class Date (Auto)</label>
+            <input type="text" id="classDateDisplay" readonly required />
+            <input type="hidden" id="classDateInput" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label class="lbl" for="classTimeDisplay">Current Time (Auto)</label>
+            <input type="text" id="classTimeDisplay" readonly required />
           </div>
         </div>
-        <button type="submit" class="btn-primary" style="width:100%;">Sign In</button>
-        <div id="loginStatus" class="status-msg"></div>
-      </form>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="topicSelectOrInput">Today's Class Topic</label>
+        <input type="text" id="topicSelectOrInput" list="scheduledTopicsList" placeholder="Auto-filled or select scheduled topic" required />
+        <datalist id="scheduledTopicsList"></datalist>
+      </div>
+
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;" />
+
+      <div class="section-title">1. আজকের ক্লাস ওভারঅল কেমন লাগলো? (Overall Class Experience)</div>
+      <div id="level1Options" class="radio-group field"></div>
+
+      <div class="section-title">2. আজকের টপিক বা টপিকস কেমন বুঝতে পেরেছ? (Topic Understanding)</div>
+      <div id="level2Options" class="radio-group field"></div>
+
+      <div class="section-title">3. আজকে শোভন স্যার তোমাকে ক্লাসরুমে কতটা সাহায্য করেছেন? (Shovan Sir's Classroom Help)</div>
+      <div id="level3Options" class="radio-group field"></div>
+
+      <div class="section-title">4. আজকের টপিক তুমি অন্য কাউকে বোঝাতে পারবে কি? (Ability to Explain to Others)</div>
+      <div id="level4Options" class="radio-group field"></div>
+
+      <div class="section-title">5. একজন স্টুডেন্ট হিসেবে ইংলিশ স্পার-এর সিস্টেম তোমার কেমন লাগে? (English Spur System)</div>
+      <div id="level5Options" class="radio-group field"></div>
+
+      <div class="section-title">6. তুমি কতগুলো স্টার দেবে? (Star Rating)</div>
+      <div id="starOptions" class="star-row field"></div>
+
+      <button type="submit" id="submitBtn" class="btn-submit">Submit Class Feedback</button>
+      <div id="formStatus" class="status-msg"></div>
+    </form>
+
+    <div id="thankYouCard" class="card success-box hidden">
+      <h2>ধন্যবাদ! Feedback Submitted</h2>
+      <p style="color:var(--muted); margin:8px 0 16px;">Your response has been saved in English with date and time.</p>
+      <button type="button" id="submitAnotherBtn" class="btn-submit" style="max-width:260px;">Submit Another Response</button>
     </div>
-  </section>
-
-  <main id="dashboardView" class="container hidden">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="studentsTab">1. Students &amp; Photos</button>
-      <button class="tab-btn" data-tab="topicsTab">2. Daily Topics</button>
-      <button class="tab-btn" data-tab="templatesTab">3. 10 Feedback Templates (5 Levels + Stars)</button>
-      <button class="tab-btn" data-tab="recordsTab">4. Feedback Cards &amp; Daily Post</button>
-    </div>
-
-    <!-- Tab 1: Students & Photos + Dynamic Course Manager -->
-    <section id="studentsTab" class="card tab-panel">
-      <div class="course-manager-box">
-        <h4 style="color:var(--green-dark); margin-bottom:8px;">Course List Manager (Create New Courses Anytime)</h4>
-        <div class="course-row">
-          <div class="field">
-            <label for="newCourseInput">New Course Name</label>
-            <input type="text" id="newCourseInput" placeholder="Enter new course name to add..." />
-          </div>
-          <button type="button" id="addCourseBtn" class="btn-amber">+ Create &amp; Add Course</button>
-        </div>
-        <div id="courseStatus" class="status-msg"></div>
-        <div id="courseChipsContainer" class="course-chips"></div>
-      </div>
-
-      <h3 id="studentFormHeading">Pre-Register Student (Code, Name, Course, Batch &amp; Photo)</h3>
-      <form id="studentForm" class="grid-3" style="margin-top:14px;">
-        <div class="field">
-          <label for="stuCode">Student Code</label>
-          <input type="text" id="stuCode" placeholder="e.g. ES2026-9951" required />
-        </div>
-        <div class="field">
-          <label for="stuName">Student Name</label>
-          <input type="text" id="stuName" placeholder="Full Name" required />
-        </div>
-        <div class="field">
-          <label for="stuCategory">Student Category (ES Registered / External Student)</label>
-          <select id="stuCategory" required>
-            <option value="ES Registered">ES Registered</option>
-            <option value="External Student">External Student</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="stuCourse">Course Name</label>
-          <select id="stuCourse" class="course-select">
-            <option value="FEARLESS ENGLISH FOR KIDS">FEARLESS ENGLISH FOR KIDS</option>
-            <option value="POWER SPEAK FOR ADULTS">POWER SPEAK FOR ADULTS</option>
-            <option value="COMPUTER &amp; AI (FOR ADULTS)">COMPUTER &amp; AI (FOR ADULTS)</option>
-            <option value="DIGITAL SKILL TRAINING FOR EDUCATORS">DIGITAL SKILL TRAINING FOR EDUCATORS</option>
-            <option value="AI LITTLE CHAMP (FOR KIDS)">AI LITTLE CHAMP (FOR KIDS)</option>
-            <option value="COMPUTER CHAMP (FOR KIDS)">COMPUTER CHAMP (FOR KIDS)</option>
-            <option value="ENGLISH GRAMMAR CHAMP (FOR KIDS)">ENGLISH GRAMMAR CHAMP (FOR KIDS)</option>
-            <option value="JUNIOR VIBE CODER (FOR KIDS)">JUNIOR VIBE CODER (FOR KIDS)</option>
-            <option value="READING CHAMP (FOR KIDS)">READING CHAMP (FOR KIDS)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="stuMode">Session Type</label>
-          <select id="stuMode">
-            <option>Batch</option>
-            <option>One-on-One</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="stuBatch">Batch Name / Plan</label>
-          <input type="text" id="stuBatch" placeholder="e.g. 01 or Evening A / 24 Days" required />
-        </div>
-        <div class="field">
-          <label for="stuPhotoFile">Student Photo (Auto-compressed)</label>
-          <input type="file" id="stuPhotoFile" accept="image/*" />
-        </div>
-        <div class="field" style="grid-column: span 2; display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
-          <button type="submit" id="saveStudentBtn" class="btn-primary" style="flex:1; min-width:180px;">Save Student Profile</button>
-          <button type="button" id="cancelStudentEditBtn" class="btn-outline hidden">Cancel Edit</button>
-        </div>
-      </form>
-      <div id="studentStatus" class="status-msg"></div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Photo</th>
-            <th>Code</th>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Course</th>
-            <th>Batch / Plan</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="studentTableBody"></tbody>
-      </table>
-    </section>
-
-    <!-- Tab 2: Date-wise & Batch-wise Topic Scheduler -->
-    <section id="topicsTab" class="card tab-panel hidden">
-      <h3 id="topicFormHeading">Date-wise &amp; Batch-wise Class Topic Scheduler</h3>
-      <form id="topicForm" class="grid-3" style="margin-top:14px;">
-        <div class="field">
-          <label for="topicDate">Class Date</label>
-          <input type="date" id="topicDate" required />
-        </div>
-        <div class="field">
-          <label for="topicCourse">Course Name</label>
-          <select id="topicCourse" class="course-select">
-            <option value="FEARLESS ENGLISH FOR KIDS">FEARLESS ENGLISH FOR KIDS</option>
-            <option value="POWER SPEAK FOR ADULTS">POWER SPEAK FOR ADULTS</option>
-            <option value="COMPUTER &amp; AI (FOR ADULTS)">COMPUTER &amp; AI (FOR ADULTS)</option>
-            <option value="DIGITAL SKILL TRAINING FOR EDUCATORS">DIGITAL SKILL TRAINING FOR EDUCATORS</option>
-            <option value="AI LITTLE CHAMP (FOR KIDS)">AI LITTLE CHAMP (FOR KIDS)</option>
-            <option value="COMPUTER CHAMP (FOR KIDS)">COMPUTER CHAMP (FOR KIDS)</option>
-            <option value="ENGLISH GRAMMAR CHAMP (FOR KIDS)">ENGLISH GRAMMAR CHAMP (FOR KIDS)</option>
-            <option value="JUNIOR VIBE CODER (FOR KIDS)">JUNIOR VIBE CODER (FOR KIDS)</option>
-            <option value="READING CHAMP (FOR KIDS)">READING CHAMP (FOR KIDS)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="topicBatch">Batch / One-on-One</label>
-          <input type="text" id="topicBatch" placeholder="e.g. Batch 01 or One-on-One" required />
-        </div>
-        <div class="field" style="grid-column: span 2;">
-          <label for="topicTitle">Topic / Topics Covered</label>
-          <input type="text" id="topicTitle" placeholder="Today's topic(s)" required />
-        </div>
-        <div class="field" style="display:flex; align-items:flex-end; gap:8px;">
-          <button type="submit" id="saveTopicBtn" class="btn-primary" style="flex:1;">Add Class Topic</button>
-          <button type="button" id="cancelTopicEditBtn" class="btn-outline hidden">Cancel</button>
-        </div>
-      </form>
-      <div id="topicStatus" class="status-msg"></div>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Course</th>
-            <th>Batch / Mode</th>
-            <th>Topic</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody id="topicTableBody"></tbody>
-      </table>
-    </section>
-
-    <!-- Tab 3: 10 Distinct Editable Feedback Templates (5 Levels + Star Rating) -->
-    <section id="templatesTab" class="card tab-panel hidden">
-      <div class="template-head">
-        <div>
-          <h3>10 Distinct Editable Feedback Template Sets</h3>
-          <p style="font-size:0.86rem; color:var(--muted);">
-            Each of the 10 sets has different wording and focus. Edit any set's title or 5 levels, save it, and click <strong>Set Active</strong> for the Student Portal.
-          </p>
-        </div>
-        <button id="resetTemplatesBtn" class="btn-outline">Load 10 Distinct Default Sets</button>
-      </div>
-      <div id="templateStatus" class="status-msg" style="margin-bottom:12px;"></div>
-      <div id="templatesContainer"></div>
-    </section>
-
-    <!-- Tab 4: Feedback Cards & Daily Post Publisher -->
-    <section id="recordsTab" class="card tab-panel hidden">
-      <div class="template-head">
-        <div>
-          <h3>Student Feedback Cards &amp; Daily Post Publisher</h3>
-          <p style="font-size:0.85rem; color:var(--muted);">
-            Each card generates 10 distinct review options using the student's data. Click <strong>Use This</strong> to place any option in the highlighted Main Review box, then click <strong>Publish</strong>.
-          </p>
-        </div>
-        <button id="exportCsvBtn" class="btn-amber">Export CSV</button>
-      </div>
-
-      <!-- Edit Feedback Panel -->
-      <div id="editFeedbackPanel" class="edit-modal-panel hidden">
-        <div class="template-head">
-          <h4 style="color:var(--green-dark);">Edit Student Feedback Record</h4>
-          <button type="button" id="cancelFeedbackEditBtn" class="btn-outline">Close Edit</button>
-        </div>
-        <form id="editFeedbackForm" class="grid-3">
-          <div class="field">
-            <label for="editFbName">Student Name (Spelling Correction)</label>
-            <input type="text" id="editFbName" required />
-          </div>
-          <div class="field">
-            <label for="editFbCourse">Course Name</label>
-            <input type="text" id="editFbCourse" required />
-          </div>
-          <div class="field">
-            <label for="editFbBatch">Batch / One-on-One</label>
-            <input type="text" id="editFbBatch" required />
-          </div>
-          <div class="field">
-            <label for="editFbTopic">Topic</label>
-            <input type="text" id="editFbTopic" required />
-          </div>
-          <div class="field">
-            <label for="editFbStars">Star Rating (1 to 5)</label>
-            <select id="editFbStars">
-              <option value="5">5 Stars</option>
-              <option value="4">4 Stars</option>
-              <option value="3">3 Stars</option>
-              <option value="2">2 Stars</option>
-              <option value="1">1 Star</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="editFbLevel1">Class Vibe</label>
-            <input type="text" id="editFbLevel1" />
-          </div>
-          <div class="field">
-            <label for="editFbLevel2">Topic Clarity</label>
-            <input type="text" id="editFbLevel2" />
-          </div>
-          <div class="field">
-            <label for="editFbLevel3">Mentor Support</label>
-            <input type="text" id="editFbLevel3" />
-          </div>
-          <div class="field">
-            <label for="editFbLevel4">Sharing Readiness</label>
-            <input type="text" id="editFbLevel4" />
-          </div>
-          <div class="field" style="grid-column: span 2;">
-            <label for="editFbLevel5">System Experience</label>
-            <input type="text" id="editFbLevel5" />
-          </div>
-          <div class="field">
-            <label for="editFbAdminNote">Admin Note</label>
-            <input type="text" id="editFbAdminNote" />
-          </div>
-          <div class="field" style="grid-column: span 3;">
-            <label for="editFbReflection">Main Review Text</label>
-            <textarea id="editFbReflection" rows="3"></textarea>
-          </div>
-          <div class="field" style="grid-column: span 3; display:flex; gap:10px;">
-            <button type="submit" class="btn-primary" style="flex:1;">Save Feedback Changes</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="grid-3" style="margin-top:14px;">
-        <div class="field">
-          <label for="filterDate">Filter by Date</label>
-          <input type="date" id="filterDate" />
-        </div>
-        <div class="field">
-          <label for="filterStudent">Filter by Student Name or Code</label>
-          <input type="text" id="filterStudent" placeholder="Name or Code..." />
-        </div>
-        <div class="field">
-          <label for="filterTopic">Filter by Topic</label>
-          <input type="text" id="filterTopic" placeholder="Topic keyword..." />
-        </div>
-      </div>
-
-      <div id="recordStatus" class="status-msg"></div>
-      <div id="feedbackCardsContainer" class="feedback-cards-grid"></div>
-    </section>
   </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
       getFirestore,
       collection,
       addDoc,
-      deleteDoc,
-      doc,
-      setDoc,
       onSnapshot,
       query,
       orderBy
@@ -897,1135 +528,255 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const DEFAULT_COURSES = [
-      "FEARLESS ENGLISH FOR KIDS",
-      "POWER SPEAK FOR ADULTS",
-      "COMPUTER & AI (FOR ADULTS)",
-      "DIGITAL SKILL TRAINING FOR EDUCATORS",
-      "AI LITTLE CHAMP (FOR KIDS)",
-      "COMPUTER CHAMP (FOR KIDS)",
-      "ENGLISH GRAMMAR CHAMP (FOR KIDS)",
-      "JUNIOR VIBE CODER (FOR KIDS)",
-      "READING CHAMP (FOR KIDS)"
-    ];
+    const FALLBACK_TEMPLATE = {
+      level1Options: [
+        "আজকের ক্লাস ওভারঅল অসাধারণ লেগেছে / Today's class overall felt extraordinary",
+        "আজকের ক্লাস বেশ ভালো লেগেছে / Today's class felt very good",
+        "আজকের ক্লাস ভালো লেগেছে / Today's class felt good"
+      ],
+      level2Options: [
+        "আজকের টপিক খুব ভালোভাবে বুঝতে পেরেছি / Understood today's topic very well",
+        "আজকের টপিক মোটামুটি বুঝতে পেরেছি / Understood today's topic fairly well",
+        "এই বিষয়ে আরও প্র্যাকটিস দরকার / Need more practice on this topic"
+      ],
+      level3Options: [
+        "শোভন স্যার ক্লাসরুমে দারুণভাবে সাহায্য করেছেন / Shovan Sir helped wonderfully in class",
+        "শোভন স্যার প্রতিটি প্রশ্ন ধৈর্য ধরে বুঝিয়েছেন / Shovan Sir patiently explained every question"
+      ],
+      level4Options: [
+        "হ্যাঁ, আজকের টপিক আমি অন্য কাউকে বোঝাতে পারব / Yes, I can explain today's topic to someone else",
+        "আরেকটু অনুশীলন করলে অন্যকে বোঝাতে পারব / With a little more practice, I can explain to others"
+      ],
+      level5Options: [
+        "ইংলিশ স্পার-এর সিস্টেম একজন স্টুডেন্ট হিসেবে আমার খুব ভালো লাগে / As a student, I really like English Spur's system",
+        "ইংলিশ স্পার-এর শেখানোর পদ্ধতি দারুণ গোছানো / English Spur's teaching system is well structured"
+      ],
+      starOptions: [5, 4, 3, 2, 1]
+    };
 
-    const DEFAULT_TEMPLATES = [
-      {
-        id: "tpl_1",
-        title: "Set 1 — Standard Balanced Feedback",
-        active: true,
-        level1Options: [
-          "আজকের ক্লাস ওভারঅল অসাধারণ লেগেছে / Today's class overall felt extraordinary to me.",
-          "আজকের ক্লাস বেশ ভালো লেগেছে / Today's class felt very good to me.",
-          "আজকের ক্লাস ভালো লেগেছে / Today's class felt good to me."
-        ],
-        level2Options: [
-          "আজকের টপিক খুব ভালোভাবে বুঝতে পেরেছি / I understood today's topic very well.",
-          "আজকের টপিক মোটামুটি বুঝতে পেরেছি / I understood today's topic fairly well.",
-          "এই বিষয়ে আরও প্র্যাকটিস দরকার / I need a little more practice on today's topic."
-        ],
-        level3Options: [
-          "শোভন স্যার ক্লাসরুমে দারুণভাবে সাহায্য করেছেন / Shovan Sir helped me wonderfully in class.",
-          "শোভন স্যার প্রতিটি প্রশ্ন ধৈর্য ধরে বুঝিয়েছেন / Shovan Sir patiently explained every question in class."
-        ],
-        level4Options: [
-          "হ্যাঁ, আজকের টপিক আমি অন্য কাউকে বোঝাতে পারব / Yes, I can explain what I learned to others.",
-          "আরেকটু অনুশীলন করলে অন্যকে বোঝাতে পারব / With a little more practice, I can explain what I learned to others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর সিস্টেম একজন স্টুডেন্ট হিসেবে আমার খুব ভালো লাগে / As a student, I really like English Spur's system.",
-          "ইংলিশ স্পার-এর শেখানোর পদ্ধতি দারুণ গোছানো / As a student, I appreciate English Spur's structured learning system."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_2",
-        title: "Set 2 — Spoken Confidence & Fluency Focus",
-        active: false,
-        level1Options: [
-          "আজকের স্পিকিং প্র্যাকটিস দারুণ আত্মবিশ্বাস দিয়েছে / Today's speaking practice gave me strong confidence.",
-          "ক্লাসে কথা বলার জড়তা অনেকটা কেটেছে / My hesitation in speaking reduced a lot in class.",
-          "আজকের সেশন বেশ প্রাণবন্ত ছিল / Today's session was very lively and engaging."
-        ],
-        level2Options: [
-          "বাক্য গঠনের নিয়মগুলো স্পষ্টভাবে বুঝেছি / I clearly understood the sentence-building rules.",
-          "নতুন শব্দ ও ব্যবহার ভালোভাবে আয়ত্ত করেছি / I grasped the new words and usage well.",
-          "আরও একটু বলার অভ্যাস করলে পুরোপুরি রপ্ত হবে / With a bit more speaking practice, I will master it."
-        ],
-        level3Options: [
-          "শোভন স্যার ভুলগুলো খুব সুন্দরভাবে শুধরে দিয়েছেন / Shovan Sir corrected my mistakes gently and clearly.",
-          "শোভন স্যার আমাকে নির্ভয়ে কথা বলতে উৎসাহ দিয়েছেন / Shovan Sir encouraged me to speak without fear."
-        ],
-        level4Options: [
-          "হ্যাঁ, আজকের স্পিকিং টিপস আমি বন্ধুকেও শেখাতে পারব / Yes, I can teach today's speaking tips to a friend.",
-          "নিজে আরেকবার রিভিশন দিয়ে অন্যকে বোঝাতে পারব / After one more revision, I can explain it to others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর প্র্যাকটিক্যাল শেখানোর ধরন আমার খুব পছন্দ / I love English Spur's practical approach to speaking.",
-          "ইংলিশ স্পার-এর পরিবেশ শেখার জন্য ভীষণ সহায়ক / English Spur's learning environment is very supportive."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_3",
-        title: "Set 3 — Kids & Interactive Fun Class",
-        active: false,
-        level1Options: [
-          "আজকের ক্লাসটা ভীষণ মজার ও আনন্দের ছিল / Today's class was super fun and joyful.",
-          "খেলতে খেলতে অনেক নতুন জিনিস শিখলাম / I learned many new things through fun activities.",
-          "আজকের ক্লাস আমার খুব ভালো লেগেছে / I enjoyed today's class a lot."
-        ],
-        level2Options: [
-          "শোভন স্যার সহজ উদাহরণ দিয়ে বোঝানোয় সব বুঝেছি / I understood everything easily through Shovan Sir's simple examples.",
-          "আজকের পড়াটা আমার কাছে একদম পরিষ্কার / Today's lesson is completely clear to me.",
-          "বাড়িতে একটু প্র্যাকটিস করলে আরও ভালো পারব / I will do even better after practicing at home."
-        ],
-        level3Options: [
-          "শোভন স্যার খুব যত্ন নিয়ে আমাকে শিখিয়েছেন / Shovan Sir taught me with great care and patience.",
-          "প্রতিটি প্রশ্নের উত্তর স্যার হাসিমুখে বুঝিয়েছেন / Sir explained every question warmly with a smile."
-        ],
-        level4Options: [
-          "হ্যাঁ, আজ যা শিখলাম তা মা-বাবা বা বন্ধুকে দেখাতে পারব / Yes, I can show what I learned today to my parents or friends.",
-          "আরেকবার অনুশীলন করে অন্যকে বোঝাতে পারব / After practicing once more, I can explain it to others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর ক্লাস করতে আমার দারুণ লাগে / I really enjoy attending classes at English Spur.",
-          "ইংলিশ স্পার-এর শেখানোর কৌশল একদম সহজ ও মজার / English Spur's way of teaching is simple and enjoyable."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_4",
-        title: "Set 4 — Grammar & Concept Clarity",
-        active: false,
-        level1Options: [
-          "আজকের গ্রামার ক্লাস খুব পরিষ্কার ও গোছানো ছিল / Today's grammar class was crisp and well-organized.",
-          "জটিল বিষয়গুলো আজ খুব সহজে বুঝেছি / Complex rules felt easy to understand today.",
-          "আজকের ক্লাস থেকে অনেক কিছু শিখলাম / I learned a great deal from today's class."
-        ],
-        level2Options: [
-          "প্রতিটি রুল ও উদাহরণ একদম পরিষ্কার বুঝেছি / I understood every rule and example crystal clearly.",
-          "বেশিরভাগ অংশ বুঝেছি, শুধু একটু অনুশীলন বাকি / I understood most parts and just need a little practice.",
-          "উদাহরণগুলো সমাধান করতে গিয়ে কনসেপ্ট পরিষ্কার হয়েছে / Solving examples made the concept clear."
-        ],
-        level3Options: [
-          "শোভন স্যার ধাপে ধাপে লজিকটা বুঝিয়ে দিয়েছেন / Shovan Sir explained the logic step by step.",
-          "আমার প্রতিটি ডাউট স্যার সাথে সাথে ক্লিয়ার করেছেন / Sir cleared all my doubts right away."
-        ],
-        level4Options: [
-          "হ্যাঁ, উদাহরণসহ এই টপিক অন্য কাউকে বোঝাতে পারব / Yes, I can explain this topic with examples to others.",
-          "নোটস দেখে আরেকবার ঝালিয়ে নিয়ে অন্যকে বোঝাতে পারব / After reviewing my notes, I can explain it to others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর ধাপে ধাপে শেখানোর পদ্ধতি দারুণ কাজের / English Spur's step-by-step teaching method works really well.",
-          "ইংলিশ স্পার-এর স্টাডি সিস্টেম খুব পরিচ্ছন্ন / English Spur's study system is very clean and effective."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_5",
-        title: "Set 5 — Computer, AI & Digital Skills",
-        active: false,
-        level1Options: [
-          "আজকের প্র্যাকটিক্যাল সেশন দারুণ কার্যকর ছিল / Today's practical session was super productive.",
-          "হাতে-কলমে কাজ শিখতে পেরে খুব ভালো লাগল / Doing hands-on practice felt really rewarding.",
-          "আজকের ক্লাস একদম আপ-টু-ডেট ও কাজের ছিল / Today's class was modern and very useful."
-        ],
-        level2Options: [
-          "প্রতিটি স্টেপ ও টুল পরিষ্কারভাবে বুঝতে পেরেছি / I clearly understood every step and tool shown today.",
-          "প্র্যাকটিস করার সময় পুরো প্রক্রিয়াটা বুঝে গেছি / Practicing live helped me understand the full workflow.",
-          "নিজে আরও একবার প্র্যাকটিস করলে পুরো আয়ত্তে আসবে / One more solo practice will make me fully confident."
-        ],
-        level3Options: [
-          "শোভন স্যার স্ক্রিন শেয়ার করে প্রতিটি ধাপ দেখিয়েছেন / Shovan Sir demonstrated every step clearly on screen.",
-          "যেখানে আটকে গেছি, স্যার সাথে সাথে সমাধান করে দিয়েছেন / Whenever I got stuck, Sir guided me immediately."
-        ],
-        level4Options: [
-          "হ্যাঁ, আজকের কাজটা আমি অন্য কাউকে করে দেখাতে পারব / Yes, I can demonstrate today's workflow to someone else.",
-          "আরেকবার নিজে ট্রাই করে অন্যকে শেখাতে পারব / After trying it once more on my own, I can teach others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর প্র্যাকটিক্যাল ট্রেনিং সিস্টেম সত্যিই অসাধারণ / English Spur's hands-on training system is truly impressive.",
-          "ইংলিশ স্পার-এ শেখার অভিজ্ঞতা খুবই পেশাদার ও সহজ / Learning at English Spur feels practical and well-guided."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_6",
-        title: "Set 6 — Short & Direct Review Style",
-        active: false,
-        level1Options: [
-          "অসাধারণ ক্লাস ছিল আজকে / It was an awesome class today.",
-          "খুব ভালো ও কার্যকর ক্লাস হয়েছে / Very good and productive class.",
-          "আজকের ক্লাস মন ছুঁয়ে গেছে / Today's class was truly inspiring."
-        ],
-        level2Options: [
-          "পুরো টপিক একদম ক্লিয়ার / The entire topic is crystal clear.",
-          "খুব সহজেই আজকের পড়া বুঝেছি / Understood today's lesson effortlessly.",
-          "আরেকটু প্র্যাকটিস করলে একদম পারফেক্ট হবে / A bit more practice will make it perfect."
-        ],
-        level3Options: [
-          "শোভন স্যারের গাইডেন্স দারুণ ছিল / Shovan Sir's guidance was top-notch.",
-          "স্যার খুব সুন্দর করে বুঝিয়েছেন / Sir explained everything so clearly."
-        ],
-        level4Options: [
-          "হ্যাঁ, অবশ্যই অন্যকে বোঝাতে পারব / Yes, I can definitely explain it to others.",
-          "সামান্য অনুশীলনেই অন্যকে শেখাতে পারব / With slight practice, I can teach others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর সিস্টেম সেরা / English Spur's system is the best.",
-          "ইংলিশ স্পার-এর শেখানোর ধরন দারুণ / Love English Spur's way of teaching."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_7",
-        title: "Set 7 — One-on-One Personal Mentoring",
-        active: false,
-        level1Options: [
-          "ওয়ান-অন-ওয়ান সেশনে ব্যক্তিগত মনোযোগ পেয়ে দারুণ লাগল / Receiving personal attention in this one-on-one session felt great.",
-          "আমার প্রয়োজন অনুযায়ী ক্লাসটা সাজানো ছিল / The class was tailored right to my learning pace.",
-          "আজকের পার্সোনাল সেশন খুবই ফলপ্রসূ হয়েছে / Today's personal session was deeply productive."
-        ],
-        level2Options: [
-          "নিজের গতিতে শিখতে পারায় সবকিছু পরিষ্কার বুঝেছি / Learning at my own pace made everything clear.",
-          "আমার দুর্বল জায়গাগুলো আজ অনেকটাই ঠিক হয়েছে / My weak areas improved noticeably today.",
-          "আজকের টপিকের মূল বিষয়গুলো ভালোভাবে ধরেছি / I grasped the core ideas of today's topic well."
-        ],
-        level3Options: [
-          "শোভন স্যার আমার প্রতিটি ভুল ধরে ধরে ঠিক করেছেন / Shovan Sir spotted and corrected every mistake patiently.",
-          "স্যারের ব্যক্তিগত গাইডেন্স আমাকে অনেক এগিয়ে দিয়েছে / Sir's one-on-one guidance helped me progress fast."
-        ],
-        level4Options: [
-          "হ্যাঁ, আজকের শেখা বিষয়টা আমি পরিষ্কারভাবে ব্যাখ্যা করতে পারব / Yes, I can clearly explain what I learned today.",
-          "আরও একবার ঝালিয়ে নিলে অন্যকেও বোঝাতে পারব / After one more review, I can explain it to others too."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর ওয়ান-অন-ওয়ান সিস্টেম দারুণ কার্যকর / English Spur's one-on-one mentoring system is super effective.",
-          "ইংলিশ স্পার-এর নিয়মাবলী ও ক্লাস পরিচালনা খুব গোছানো / English Spur's structure and mentoring are very reliable."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_8",
-        title: "Set 8 — Reading & Pronunciation Focus",
-        active: false,
-        level1Options: [
-          "আজকের রিডিং ও উচ্চারণ ক্লাস দারুণ উপভোগ করেছি / I really enjoyed today's reading and pronunciation class.",
-          "সঠিক উচ্চারণে পড়ার আত্মবিশ্বাস বেড়েছে / My confidence in reading with proper pronunciation grew today.",
-          "খুবই শিক্ষণীয় ও আকর্ষণীয় সেশন ছিল / It was a very educational and engaging session."
-        ],
-        level2Options: [
-          "শব্দের সঠিক উচ্চারণ ও ফ্লো ভালোভাবে বুঝেছি / I understood the right pronunciation and reading flow well.",
-          "রিডিংয়ের কৌশলগুলো পরিষ্কারভাবে আয়ত্ত করেছি / I grasped the reading techniques clearly.",
-          "নিয়মিত জোরে পড়ার অভ্যাস করলে আরও উন্নতি হবে / Regular loud reading practice will improve it further."
-        ],
-        level3Options: [
-          "শোভন স্যার প্রতিটি উচ্চারণ নিখুঁতভাবে ধরিয়ে দিয়েছেন / Shovan Sir corrected every pronunciation detail clearly.",
-          "স্যারের সাথে রিডিং প্র্যাকটিস করে জড়তা কেটেছে / Reading practice with Sir removed my hesitation."
-        ],
-        level4Options: [
-          "হ্যাঁ, সঠিক উচ্চারণের নিয়মগুলো আমি অন্যকেও বলতে পারব / Yes, I can share these pronunciation rules with others.",
-          "আরেকটু রিডিং প্র্যাকটিস করে অন্যকে বোঝাতে পারব / With a little more reading practice, I can guide others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর রিডিং প্র্যাকটিস পদ্ধতি ভীষণ কাজের / English Spur's reading practice method is super helpful.",
-          "ইংলিশ স্পার-এ প্রতিটি স্কিল যত্ন নিয়ে শেখানো হয় / English Spur nurtures every language skill with care."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_9",
-        title: "Set 9 — Daily Progress & Consistency",
-        active: false,
-        level1Options: [
-          "প্রতিদিনের মতো আজকের ক্লাসও আমাকে এক ধাপ এগিয়ে দিল / Like every day, today's class moved me one step forward.",
-          "নিয়মিত ক্লাস করে নিজের উন্নতি নিজেই বুঝতে পারছি / Attending regularly helps me feel my own steady progress.",
-          "আজকের ক্লাস খুবই ইতিবাচক ও অনুপ্রেরণাদায়ক ছিল / Today's class was very positive and motivating."
-        ],
-        level2Options: [
-          "আগের ক্লাসের সাথে মিলিয়ে আজকের টপিক ভালো বুঝেছি / Connecting with previous lessons made today's topic clear.",
-          "আজকের পাঠ্য বিষয়টি বেশ ভালোভাবে আয়ত্ত করেছি / I absorbed today's lesson content very well.",
-          "আরও কিছু অনুশীলন করলে বিষয়টি একদম পাকা হবে / A few more exercises will make it rock solid."
-        ],
-        level3Options: [
-          "শোভন স্যার সবসময় ধৈর্য ও উৎসাহ নিয়ে পাশে থাকেন / Shovan Sir always supports us with patience and encouragement.",
-          "স্যারের বোঝানোর ভঙ্গি কঠিন পড়াকেও সহজ করে দেয় / Sir's teaching style makes tough topics feel easy."
-        ],
-        level4Options: [
-          "হ্যাঁ, আজকের টপিক সহজ ভাষায় অন্যকে বোঝাতে পারব / Yes, I can explain today's topic in simple words to others.",
-          "নিজে আরেকবার প্র্যাকটিস করে অন্যকে বোঝাতে পারব / After practicing once more, I can explain it to others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার-এর ধারাবাহিক শেখানোর সিস্টেম আমার খুব ভালো লাগে / I really appreciate English Spur's consistent learning system.",
-          "ইংলিশ স্পার-এর ডেইলি ফিডব্যাক ও ট্র্যাকিং ব্যবস্থা দারুণ / English Spur's daily tracking and feedback system is great."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      },
-      {
-        id: "tpl_10",
-        title: "Set 10 — Overall Excellence & Gratitude",
-        active: false,
-        level1Options: [
-          "এককথায় অসাধারণ একটি লার্নিং এক্সপেরিয়েন্স ছিল আজ / In one word, today was an extraordinary learning experience.",
-          "আজকের ক্লাস থেকে দারুণ তৃপ্তি ও আত্মবিশ্বাস পেলাম / I gained great satisfaction and confidence from today's class.",
-          "খুবই গোছানো ও কার্যকর একটি সেশন সম্পন্ন হলো / Completed a very well-structured and impactful session."
-        ],
-        level2Options: [
-          "আজকের টপিক ১০০% পরিষ্কারভাবে বুঝতে পেরেছি / I understood today's topic with complete clarity.",
-          "মূল ধারণা ও প্রয়োগ দুটোই স্পষ্ট হয়েছে / Both the core concept and its usage became clear.",
-          "সামান্য রিভিশন দিলেই পুরোপুরি আয়ত্ত হয়ে যাবে / Just a quick revision will make it completely natural."
-        ],
-        level3Options: [
-          "শোভন স্যারের আন্তরিক সহযোগিতা ক্লাসকে আরও সফল করেছে / Shovan Sir's sincere support made the class even better.",
-          "প্রতিটি প্রশ্ন মনোযোগ দিয়ে শুনে স্যার সুন্দর সমাধান দিয়েছেন / Sir listened carefully to every question and guided us well."
-        ],
-        level4Options: [
-          "হ্যাঁ, আত্মবিশ্বাসের সাথে আজকের টপিক অন্যকে বোঝাতে পারব / Yes, I can confidently explain today's topic to others.",
-          "আরেকটু অনুশীলন করলে সুন্দরভাবে অন্যকে শেখাতে পারব / With a bit more practice, I can teach it clearly to others."
-        ],
-        level5Options: [
-          "ইংলিশ স্পার অনলাইন ট্রেনিং একাডেমির সিস্টেম সত্যিই প্রশংসনীয় / English Spur Online Training Academy's system is truly commendable.",
-          "একজন শিক্ষার্থী হিসেবে ইংলিশ স্পার-এর সাথে যুক্ত থাকতে পেরে আমি গর্বিত / As a student, I feel proud to learn with English Spur."
-        ],
-        starOptions: [5, 4, 3, 2, 1]
-      }
-    ];
+    let registeredStudents = [];
+    let scheduledTopics = [];
+    let matchedStudentPhoto = "";
 
-    let courses = [...DEFAULT_COURSES];
-    let students = [];
-    let topics = [];
-    let templates = JSON.parse(JSON.stringify(DEFAULT_TEMPLATES));
-    let feedbacks = [];
-    let uploadedPhotoDataUrl = "";
-    let editingStudentId = null;
-    let editingTopicId = null;
-    let editingFeedbackId = null;
-    let unsubscribers = [];
+    const dateInput = document.getElementById("classDateInput");
+    const dateDisplay = document.getElementById("classDateDisplay");
+    const timeDisplay = document.getElementById("classTimeDisplay");
 
-    renderCourses();
-    renderTemplates();
-
-    const passInput = document.getElementById("adminPassword");
-    const togglePassBtn = document.getElementById("togglePasswordBtn");
-    togglePassBtn.addEventListener("click", () => {
-      const isHidden = passInput.type === "password";
-      passInput.type = isHidden ? "text" : "password";
-      togglePassBtn.textContent = isHidden ? "Hide" : "Show";
-    });
-
-    function normalizeBrand(str) {
-      return String(str || "")
-        .replace(/\benglish spur\b/g, "English Spur")
-        .replace(/\bshovan sir\b/g, "Shovan Sir");
+    function getLocalIsoDate(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
     }
 
-    function formatBatchClean(mode, batch) {
-      const m = String(mode || "").trim();
-      const b = String(batch || "").trim();
-      if (!m && !b) return "";
-      if (!b) return m;
-      if (!m) return b;
-      if (b.toLowerCase().startsWith(m.toLowerCase())) return b;
-      return `${m} ${b}`;
+    function getLocalFormattedDate(d = new Date()) {
+      const day = String(d.getDate()).padStart(2, "0");
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const y = d.getFullYear();
+      return `${day}-${m}-${y}`;
     }
 
-    function formatCourseAndBatchClean(course, batch) {
-      const c = String(course || "").replace(/\s*[—–-]+\s*/g, " ").replace(/\s+/g, " ").trim();
-      const b = String(batch || "").replace(/\s*[—–-]+\s*/g, " ").replace(/\s+/g, " ").trim();
-      if (!c && !b) return "";
-      if (!b) return c;
-      if (!c) return b;
-      return `${c} • ${b}`;
-    }
-
-    function resolveStudentCategory(fb) {
-      if (fb && (fb.studentCategory || fb.category)) {
-        return String(fb.studentCategory || fb.category).trim();
-      }
-      const matched = students.find(
-        (s) => String(s.code || "").trim().toUpperCase() === String(fb?.studentCode || "").trim().toUpperCase()
-      );
-      return (matched && matched.category) || "ES Registered";
-    }
-
-    function generateTenReviewOptions(fb) {
-      const course = fb.course || "FEARLESS ENGLISH FOR KIDS";
-      const topic = fb.topic || "English Grammar";
-      const vibe = normalizeBrand((fb.level1English || fb.level1 || "Today's class overall felt extraordinary to me.").trim());
-      const clarity = normalizeBrand((fb.level2English || fb.level2 || "I understood today's topic very well.").trim());
-      const help = normalizeBrand((fb.level3English || fb.level3 || "Shovan Sir helped me wonderfully in class.").trim());
-      const share = normalizeBrand((fb.level4English || fb.level4 || "Yes, I can explain what I learned to others.").trim());
-      const system = normalizeBrand((fb.level5English || fb.level5 || "As a student, I really like English Spur's system.").trim().replace(/\.$/, ""));
-
-      return [
-        `During today's ${course} class on ${topic}, ${vibe} ${help} Thanks to Shovan Sir!`,
-        `${clarity} Learning ${topic} in ${course} felt smooth and clear, and ${system.charAt(0).toLowerCase() + system.slice(1)}.`,
-        `${help} That guidance made ${topic} easy to follow in my ${course} class today.`,
-        `${share} Today's ${course} session on ${topic} boosted my confidence a lot.`,
-        `${system}. Combined with ${topic} practice in ${course}, it was a great learning day.`,
-        `Today's ${topic} lesson in ${course} was super engaging—${vibe} ${share}`,
-        `I feel much more sure about ${topic} after today's ${course} class. ${help} ${system}.`,
-        `From ${course} today on ${topic}: ${clarity} ${system}, which keeps me motivated.`,
-        `A really helpful ${course} class on ${topic}! ${help} ${share} Thanks to Shovan Sir.`,
-        `${vibe} On ${topic}, ${clarity} Grateful to Shovan Sir and ${course}.`
-      ];
-    }
-
-    function getDefaultMainReview(fb) {
-      if (fb.studentReflectionNote && String(fb.studentReflectionNote).trim()) {
-        return normalizeBrand(fb.studentReflectionNote.trim());
-      }
-      return generateTenReviewOptions(fb)[0];
-    }
-
-    function showStatus(elId, msg, isError = false) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.toggle("error-msg", isError);
-    }
-
-    function compressImageFile(file, maxSize = 240, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            let w = img.width;
-            let h = img.height;
-            if (w > h && w > maxSize) {
-              h = Math.round((h * maxSize) / w);
-              w = maxSize;
-            } else if (h >= w && h > maxSize) {
-              w = Math.round((w * maxSize) / h);
-              h = maxSize;
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    function updateLiveDateTime() {
+      const now = new Date();
+      const prevIso = dateInput.value;
+      const currentIso = getLocalIsoDate(now);
+      dateInput.value = currentIso;
+      dateDisplay.value = getLocalFormattedDate(now);
+      timeDisplay.value = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
       });
+      if (prevIso && prevIso !== currentIso) {
+        refreshTopicSuggestions();
+      }
     }
 
-    document.getElementById("stuPhotoFile").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) {
-        uploadedPhotoDataUrl = "";
-        return;
+    updateLiveDateTime();
+    setInterval(updateLiveDateTime, 1000);
+
+    renderLevelRadios(FALLBACK_TEMPLATE);
+
+    function extractEnglishValue(rawText) {
+      if (!rawText) return "";
+      if (rawText.includes(" / ")) {
+        return rawText.split(" / ").slice(1).join(" / ").trim();
       }
-      try {
-        uploadedPhotoDataUrl = await compressImageFile(file);
-        showStatus("studentStatus", "Photo ready for saving.", false);
-      } catch (err) {
-        showStatus("studentStatus", "Could not read image: " + err.message, true);
-      }
+      return rawText.trim();
+    }
+
+    onSnapshot(collection(db, "english_spur_students"), (snap) => {
+      registeredStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const dl = document.getElementById("studentCodeList");
+      dl.innerHTML = registeredStudents
+        .map((s) => `<option value="${esc(s.code)}">${esc(s.name)} — ${esc(s.category || "ES Registered")} — ${esc(s.course)}</option>`)
+        .join("");
+      applyStudentCodeMatch();
     });
 
-    const loginView = document.getElementById("loginView");
-    const dashboardView = document.getElementById("dashboardView");
-    const authHeaderActions = document.getElementById("authHeaderActions");
+    document.getElementById("stuCodeInput").addEventListener("input", applyStudentCodeMatch);
 
-    onAuthStateChanged(auth, (user) => {
-      unsubscribers.forEach((fn) => fn());
-      unsubscribers = [];
+    function applyStudentCodeMatch() {
+      const codeVal = document.getElementById("stuCodeInput").value.trim().toUpperCase();
+      const statusEl = document.getElementById("codeMatchStatus");
+      const found = registeredStudents.find((s) => String(s.code || "").toUpperCase() === codeVal);
 
-      if (user) {
-        loginView.classList.add("hidden");
-        dashboardView.classList.remove("hidden");
-        authHeaderActions.innerHTML = `
-          <span class="badge">${user.email}</span>
-          <button id="logoutBtn" class="btn-light">Sign Out</button>
-        `;
-        document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-        subscribeAllCollections();
+      if (found) {
+        const categoryVal = found.category || "ES Registered";
+        document.getElementById("stuNameInput").value = found.name || "";
+        document.getElementById("stuCategoryInput").value = categoryVal;
+        document.getElementById("courseInput").value = found.course || "";
+        document.getElementById("batchInput").value = `${found.mode || "Batch"} — ${found.batch || ""}`.replace(/^ — | — $/g, "");
+        matchedStudentPhoto = found.photoUrl || "";
+        document.getElementById("previewStudentPhoto").src = matchedStudentPhoto || "logo.png";
+        statusEl.textContent = `Code matched: ${found.name} (${categoryVal})`;
+        statusEl.classList.remove("error-msg");
+        refreshTopicSuggestions();
       } else {
-        dashboardView.classList.add("hidden");
-        loginView.classList.remove("hidden");
-        authHeaderActions.innerHTML = `<span class="badge">Firebase Auth Ready</span>`;
+        document.getElementById("stuNameInput").value = "";
+        document.getElementById("stuCategoryInput").value = "";
+        document.getElementById("courseInput").value = "";
+        document.getElementById("batchInput").value = "";
+        matchedStudentPhoto = "";
+        document.getElementById("previewStudentPhoto").src = "logo.png";
+        statusEl.textContent = codeVal ? "Student code not found in pre-registered list." : "";
+        statusEl.classList.toggle("error-msg", Boolean(codeVal));
       }
-    });
-
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("adminEmail").value.trim();
-      const password = document.getElementById("adminPassword").value;
-      showStatus("loginStatus", "Signing in...", false);
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        showStatus("loginStatus", "", false);
-      } catch (err) {
-        showStatus("loginStatus", err.message, true);
-      }
-    });
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.classList.toggle("hidden", panel.id !== target);
-        });
-      });
-    });
-
-    function subscribeAllCollections() {
-      const unsubCourses = onSnapshot(
-        doc(db, "english_spur_config", "courses"),
-        async (snap) => {
-          if (!snap.exists()) {
-            try {
-              await setDoc(doc(db, "english_spur_config", "courses"), { list: DEFAULT_COURSES });
-            } catch (err) {
-              showStatus("courseStatus", "Firestore Error: " + err.message, true);
-            }
-            courses = [...DEFAULT_COURSES];
-          } else {
-            const data = snap.data();
-            const savedList = Array.isArray(data.list) ? data.list : [];
-            const merged = [...DEFAULT_COURSES];
-            savedList.forEach((item) => {
-              if (item && !merged.some((c) => c.toLowerCase() === item.toLowerCase())) {
-                merged.push(item);
-              }
-            });
-            courses = merged;
-          }
-          renderCourses();
-        }
-      );
-
-      const unsubStudents = onSnapshot(
-        collection(db, "english_spur_students"),
-        (snap) => {
-          students = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderStudents();
-          renderFeedbackCards();
-        },
-        (err) => showStatus("studentStatus", "Firestore Error: " + err.message, true)
-      );
-
-      const unsubTopics = onSnapshot(
-        query(collection(db, "english_spur_topics"), orderBy("date", "desc")),
-        (snap) => {
-          topics = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderTopics();
-        }
-      );
-
-      const unsubTemplates = onSnapshot(
-        collection(db, "english_spur_templates"),
-        async (snap) => {
-          if (snap.empty) {
-            for (const tpl of DEFAULT_TEMPLATES) {
-              await setDoc(doc(db, "english_spur_templates", tpl.id), tpl);
-            }
-            return;
-          }
-          const loaded = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          loaded.sort((a, b) => parseInt(a.id.replace("tpl_", ""), 10) - parseInt(b.id.replace("tpl_", ""), 10));
-          templates = loaded;
-          renderTemplates();
-        }
-      );
-
-      const unsubFeedbacks = onSnapshot(
-        collection(db, "english_spur_feedbacks"),
-        (snap) => {
-          feedbacks = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderFeedbackCards();
-        }
-      );
-
-      unsubscribers.push(unsubCourses, unsubStudents, unsubTopics, unsubTemplates, unsubFeedbacks);
     }
 
-    function renderCourses() {
-      const selects = document.querySelectorAll("select.course-select");
-      selects.forEach((sel) => {
-        const prev = sel.value;
-        sel.innerHTML = courses.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-        if (prev && courses.includes(prev)) {
-          sel.value = prev;
-        }
-      });
+    onSnapshot(query(collection(db, "english_spur_topics"), orderBy("date", "desc")), (snap) => {
+      scheduledTopics = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      refreshTopicSuggestions();
+    });
 
-      const chipsContainer = document.getElementById("courseChipsContainer");
-      if (chipsContainer) {
-        chipsContainer.innerHTML = courses.map((c, idx) => `
-          <span class="course-chip">
-            ${esc(c)}
-            <button type="button" title="Remove course" onclick="window.removeCourse(${idx})">&times;</button>
-          </span>
+    function refreshTopicSuggestions() {
+      const selDate = dateInput.value;
+      const selCourse = document.getElementById("courseInput").value;
+      const matching = scheduledTopics.filter((t) =>
+        (!selDate || t.date === selDate) || (selCourse && t.course === selCourse)
+      );
+      const list = matching.length ? matching : scheduledTopics;
+      const dl = document.getElementById("scheduledTopicsList");
+      dl.innerHTML = list.map((t) => `<option value="${esc(t.topic)}">${esc(t.date)} — ${esc(t.course)}</option>`).join("");
+      const exactToday = scheduledTopics.find((t) => t.date === selDate && (!selCourse || t.course === selCourse));
+      if (exactToday) {
+        document.getElementById("topicSelectOrInput").value = exactToday.topic;
+      }
+    }
+
+    onSnapshot(collection(db, "english_spur_templates"), (snap) => {
+      if (snap.empty) return;
+      const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      const active = all.find((t) => t.active) || all[0];
+      if (active) renderLevelRadios(active);
+    });
+
+    function renderLevelRadios(tpl) {
+      const buildGroup = (containerId, name, opts) => {
+        const el = document.getElementById(containerId);
+        const list = Array.isArray(opts) && opts.length ? opts : ["Good"];
+        el.innerHTML = list.map((opt, idx) => `
+          <label class="radio-option">
+            <input type="radio" name="${name}" value="${esc(opt)}" ${idx === 0 ? "required" : ""} />
+            <span>${esc(opt)}</span>
+          </label>
         `).join("");
-      }
-    }
+      };
 
-    document.getElementById("addCourseBtn").addEventListener("click", async () => {
-      const input = document.getElementById("newCourseInput");
-      const courseName = input.value.trim().toUpperCase();
-      if (!courseName) {
-        showStatus("courseStatus", "Please enter a course name.", true);
-        return;
-      }
-      if (courses.some((c) => c.toLowerCase() === courseName.toLowerCase())) {
-        showStatus("courseStatus", "This course is already in the list.", true);
-        return;
-      }
-      try {
-        const updatedCourses = [...courses, courseName];
-        await setDoc(doc(db, "english_spur_config", "courses"), { list: updatedCourses });
-        courses = updatedCourses;
-        renderCourses();
-        input.value = "";
-        showStatus("courseStatus", `"${courseName}" added.`, false);
-      } catch (err) {
-        showStatus("courseStatus", "Error: " + err.message, true);
-      }
-    });
+      buildGroup("level1Options", "level1", tpl.level1Options);
+      buildGroup("level2Options", "level2", tpl.level2Options);
+      buildGroup("level3Options", "level3", tpl.level3Options);
+      buildGroup("level4Options", "level4", tpl.level4Options);
+      buildGroup("level5Options", "level5", tpl.level5Options);
 
-    window.removeCourse = async (idx) => {
-      if (courses.length <= 1) return;
-      const updatedCourses = courses.filter((_, i) => i !== idx);
-      await setDoc(doc(db, "english_spur_config", "courses"), { list: updatedCourses });
-      courses = updatedCourses;
-      renderCourses();
-    };
-
-    function resetStudentForm() {
-      editingStudentId = null;
-      uploadedPhotoDataUrl = "";
-      document.getElementById("studentForm").reset();
-      document.getElementById("stuCategory").value = "ES Registered";
-      document.getElementById("studentFormHeading").textContent = "Pre-Register Student (Code, Name, Course, Batch & Photo)";
-      document.getElementById("saveStudentBtn").textContent = "Save Student Profile";
-      document.getElementById("cancelStudentEditBtn").classList.add("hidden");
-      renderCourses();
-    }
-
-    document.getElementById("cancelStudentEditBtn").addEventListener("click", resetStudentForm);
-
-    document.getElementById("studentForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const saveBtn = document.getElementById("saveStudentBtn");
-      saveBtn.disabled = true;
-      saveBtn.textContent = editingStudentId ? "Updating..." : "Saving...";
-
-      try {
-        const existingStudent = editingStudentId ? students.find((s) => s.id === editingStudentId) : null;
-        const data = {
-          code: document.getElementById("stuCode").value.trim().toUpperCase(),
-          name: document.getElementById("stuName").value.trim(),
-          category: document.getElementById("stuCategory").value || "ES Registered",
-          course: document.getElementById("stuCourse").value,
-          mode: document.getElementById("stuMode").value,
-          batch: document.getElementById("stuBatch").value.trim(),
-          photoUrl: uploadedPhotoDataUrl || (existingStudent ? existingStudent.photoUrl || "" : ""),
-          createdAt: existingStudent && existingStudent.createdAt ? existingStudent.createdAt : new Date().toISOString(),
-          updatedAt: new Date().toISOString()
-        };
-
-        if (editingStudentId) {
-          await setDoc(doc(db, "english_spur_students", editingStudentId), data);
-          showStatus("studentStatus", `Updated student ${data.name} (${data.code}) [${data.category}].`, false);
-        } else {
-          await addDoc(collection(db, "english_spur_students"), data);
-          showStatus("studentStatus", `Saved student ${data.name} (${data.code}) [${data.category}].`, false);
-        }
-        resetStudentForm();
-      } catch (err) {
-        showStatus("studentStatus", "Save failed: " + err.message, true);
-      } finally {
-        saveBtn.disabled = false;
-        saveBtn.textContent = editingStudentId ? "Update Student" : "Save Student Profile";
-      }
-    });
-
-    window.editStudent = (id) => {
-      const stu = students.find((s) => s.id === id);
-      if (!stu) return;
-      editingStudentId = stu.id;
-      uploadedPhotoDataUrl = "";
-      document.getElementById("stuCode").value = stu.code || "";
-      document.getElementById("stuName").value = stu.name || "";
-      document.getElementById("stuCategory").value = stu.category || "ES Registered";
-      if (stu.course && !courses.includes(stu.course)) {
-        courses.push(stu.course);
-      }
-      renderCourses();
-      document.getElementById("stuCourse").value = stu.course || courses[0] || "";
-      document.getElementById("stuMode").value = stu.mode || "Batch";
-      document.getElementById("stuBatch").value = stu.batch || "";
-      document.getElementById("stuPhotoFile").value = "";
-      document.getElementById("studentFormHeading").textContent = `Edit Student — ${stu.name} (${stu.code})`;
-      document.getElementById("saveStudentBtn").textContent = "Update Student";
-      document.getElementById("cancelStudentEditBtn").classList.remove("hidden");
-    };
-
-    function renderStudents() {
-      const tbody = document.getElementById("studentTableBody");
-      tbody.innerHTML = students.map((s) => {
-        const cat = s.category || "ES Registered";
-        const pillClass = cat === "External Student" ? "draft-pill" : "published-pill";
-        return `
-          <tr>
-            <td><img class="avatar-sm" src="${esc(s.photoUrl || "logo.png")}" alt="${esc(s.name)}" onerror="this.src='logo.png'" /></td>
-            <td><strong>${esc(s.code)}</strong></td>
-            <td>${esc(s.name)}</td>
-            <td><span class="${pillClass}">${esc(cat)}</span></td>
-            <td>${esc(s.course)}</td>
-            <td>${esc(formatBatchClean(s.mode, s.batch))}</td>
-            <td>
-              <div class="action-btns">
-                <button type="button" class="btn-outline" onclick="window.editStudent('${s.id}')">Edit</button>
-                <button type="button" class="btn-danger" onclick="window.delStudent('${s.id}')">Delete</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    window.delStudent = async (id) => {
-      if (editingStudentId === id) resetStudentForm();
-      await deleteDoc(doc(db, "english_spur_students", id));
-    };
-
-    function resetTopicForm() {
-      editingTopicId = null;
-      document.getElementById("topicForm").reset();
-      document.getElementById("topicFormHeading").textContent = "Date-wise & Batch-wise Class Topic Scheduler";
-      document.getElementById("saveTopicBtn").textContent = "Add Class Topic";
-      document.getElementById("cancelTopicEditBtn").classList.add("hidden");
-      renderCourses();
-    }
-
-    document.getElementById("cancelTopicEditBtn").addEventListener("click", resetTopicForm);
-
-    document.getElementById("topicForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const saveBtn = document.getElementById("saveTopicBtn");
-      saveBtn.disabled = true;
-      try {
-        const data = {
-          date: document.getElementById("topicDate").value,
-          course: document.getElementById("topicCourse").value,
-          batch: document.getElementById("topicBatch").value.trim(),
-          topic: document.getElementById("topicTitle").value.trim()
-        };
-        if (editingTopicId) {
-          await setDoc(doc(db, "english_spur_topics", editingTopicId), data);
-          showStatus("topicStatus", "Topic updated.", false);
-        } else {
-          await addDoc(collection(db, "english_spur_topics"), data);
-          showStatus("topicStatus", "Topic scheduled.", false);
-        }
-        resetTopicForm();
-      } catch (err) {
-        showStatus("topicStatus", "Topic save failed: " + err.message, true);
-      } finally {
-        saveBtn.disabled = false;
-      }
-    });
-
-    window.editTopic = (id) => {
-      const t = topics.find((item) => item.id === id);
-      if (!t) return;
-      editingTopicId = t.id;
-      document.getElementById("topicDate").value = t.date || "";
-      if (t.course && !courses.includes(t.course)) {
-        courses.push(t.course);
-      }
-      renderCourses();
-      document.getElementById("topicCourse").value = t.course || courses[0] || "";
-      document.getElementById("topicBatch").value = t.batch || "";
-      document.getElementById("topicTitle").value = t.topic || "";
-      document.getElementById("topicFormHeading").textContent = "Edit Scheduled Topic";
-      document.getElementById("saveTopicBtn").textContent = "Update Topic";
-      document.getElementById("cancelTopicEditBtn").classList.remove("hidden");
-    };
-
-    function renderTopics() {
-      const tbody = document.getElementById("topicTableBody");
-      tbody.innerHTML = topics.map((t) => `
-        <tr>
-          <td>${esc(t.date)}</td>
-          <td>${esc(t.course)}</td>
-          <td>${esc(t.batch)}</td>
-          <td>${esc(t.topic)}</td>
-          <td>
-            <div class="action-btns">
-              <button type="button" class="btn-outline" onclick="window.editTopic('${t.id}')">Edit</button>
-              <button type="button" class="btn-danger" onclick="window.delTopic('${t.id}')">Delete</button>
-            </div>
-          </td>
-        </tr>
+      const starEl = document.getElementById("starOptions");
+      const stars = Array.isArray(tpl.starOptions) && tpl.starOptions.length ? tpl.starOptions : [5, 4, 3, 2, 1];
+      starEl.innerHTML = stars.map((num, idx) => `
+        <label class="star-pill">
+          <input type="radio" name="stars" value="${num}" ${idx === 0 ? "required" : ""} />
+          <span>${"★".repeat(Number(num))} (${num})</span>
+        </label>
       `).join("");
     }
 
-    window.delTopic = async (id) => {
-      if (editingTopicId === id) resetTopicForm();
-      await deleteDoc(doc(db, "english_spur_topics", id));
-    };
-
-    function renderTemplates() {
-      const container = document.getElementById("templatesContainer");
-      container.innerHTML = templates.map((tpl) => `
-        <div class="template-item ${tpl.active ? "is-active" : ""}">
-          <div class="template-head">
-            <div style="flex:1; min-width:240px;">
-              <label for="title_${tpl.id}" style="font-size:0.75rem; margin-bottom:2px;">Set Name / Theme Title</label>
-              <input type="text" id="title_${tpl.id}" value="${esc(tpl.title)}" style="font-weight:700;" />
-              ${tpl.active ? '<span class="active-pill">ACTIVE FOR STUDENTS</span>' : ''}
-            </div>
-            <div style="display:flex; gap:8px; align-items:flex-end;">
-              <button type="button" class="btn-outline" onclick="window.setActiveTemplate('${tpl.id}')">Set Active</button>
-              <button type="button" class="btn-primary" onclick="window.saveTemplate('${tpl.id}')">Save Set</button>
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="field">
-              <label>Level 1 — Overall Class (Bengali / English)</label>
-              <textarea id="l1_${tpl.id}" rows="3">${(tpl.level1Options || []).join("\n")}</textarea>
-            </div>
-            <div class="field">
-              <label>Level 2 — Topic Understanding (Bengali / English)</label>
-              <textarea id="l2_${tpl.id}" rows="3">${(tpl.level2Options || []).join("\n")}</textarea>
-            </div>
-            <div class="field">
-              <label>Level 3 — Shovan Sir's Help (Bengali / English)</label>
-              <textarea id="l3_${tpl.id}" rows="2">${(tpl.level3Options || []).join("\n")}</textarea>
-            </div>
-            <div class="field">
-              <label>Level 4 — Explain to Others (Bengali / English)</label>
-              <textarea id="l4_${tpl.id}" rows="2">${(tpl.level4Options || []).join("\n")}</textarea>
-            </div>
-            <div class="field" style="grid-column: span 2;">
-              <label>Level 5 — English Spur System (Bengali / English)</label>
-              <textarea id="l5_${tpl.id}" rows="2">${(tpl.level5Options || []).join("\n")}</textarea>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.saveTemplate = async (id) => {
-      const current = templates.find((t) => t.id === id);
-      const splitLines = (elId) =>
-        document.getElementById(elId).value.split("\n").map((s) => s.trim()).filter(Boolean);
-      const newTitle = document.getElementById("title_" + id)?.value.trim() || current.title;
-      const updated = {
-        ...current,
-        title: newTitle,
-        level1Options: splitLines("l1_" + id),
-        level2Options: splitLines("l2_" + id),
-        level3Options: splitLines("l3_" + id),
-        level4Options: splitLines("l4_" + id),
-        level5Options: splitLines("l5_" + id),
-        starOptions: [5, 4, 3, 2, 1]
-      };
-      await setDoc(doc(db, "english_spur_templates", id), updated);
-      showStatus("templateStatus", `Saved "${newTitle}".`, false);
-    };
-
-    window.setActiveTemplate = async (id) => {
-      for (const tpl of templates) {
-        await setDoc(doc(db, "english_spur_templates", tpl.id), { ...tpl, active: tpl.id === id });
-      }
-      const chosen = templates.find((t) => t.id === id);
-      showStatus("templateStatus", `Active set switched to: ${chosen ? chosen.title : id}`, false);
-    };
-
-    document.getElementById("resetTemplatesBtn").addEventListener("click", async () => {
-      for (const tpl of DEFAULT_TEMPLATES) {
-        await setDoc(doc(db, "english_spur_templates", tpl.id), tpl);
-      }
-      showStatus("templateStatus", "Loaded all 10 distinct default template sets.", false);
-    });
-
-    ["filterDate", "filterStudent", "filterTopic"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", renderFeedbackCards);
-    });
-
-    function getFilteredFeedbacks() {
-      const fDate = document.getElementById("filterDate").value;
-      const fStu = document.getElementById("filterStudent").value.trim().toLowerCase();
-      const fTopic = document.getElementById("filterTopic").value.trim().toLowerCase();
-
-      return feedbacks.filter((fb) => {
-        const dtStr = `${fb.date || ""} ${fb.time || ""} ${fb.submittedAt || ""}`;
-        const stuStr = `${fb.studentName || ""} ${fb.studentCode || ""}`.toLowerCase();
-        const topicStr = (fb.topic || "").toLowerCase();
-        if (fDate && !dtStr.includes(fDate)) return false;
-        if (fStu && !stuStr.includes(fStu)) return false;
-        if (fTopic && !topicStr.includes(fTopic)) return false;
-        return true;
-      });
-    }
-
-    window.useReviewOption = (fbId, optionIndex) => {
-      const fb = feedbacks.find((item) => item.id === fbId);
-      if (!fb) return;
-      const opts = generateTenReviewOptions(fb);
-      const chosen = opts[optionIndex];
-      const ta = document.getElementById("mainReviewBox_" + fbId);
-      if (ta && chosen) {
-        ta.value = chosen;
-        ta.focus();
-      }
-    };
-
-    window.editFeedbackCard = (fbId) => {
-      const fb = feedbacks.find((item) => item.id === fbId);
-      if (!fb) return;
-      editingFeedbackId = fb.id;
-      const liveMainReview = document.getElementById("mainReviewBox_" + fbId)?.value.trim() || getDefaultMainReview(fb);
-      document.getElementById("editFbName").value = fb.studentName || "";
-      document.getElementById("editFbCourse").value = fb.course || "";
-      document.getElementById("editFbBatch").value = fb.batch || "";
-      document.getElementById("editFbTopic").value = fb.topic || "";
-      document.getElementById("editFbStars").value = String(Number(fb.stars || 5));
-      document.getElementById("editFbLevel1").value = fb.level1English || fb.level1 || "";
-      document.getElementById("editFbLevel2").value = fb.level2English || fb.level2 || "";
-      document.getElementById("editFbLevel3").value = fb.level3English || fb.level3 || "";
-      document.getElementById("editFbLevel4").value = fb.level4English || fb.level4 || "";
-      document.getElementById("editFbLevel5").value = fb.level5English || fb.level5 || "";
-      document.getElementById("editFbAdminNote").value = fb.adminNote || "";
-      document.getElementById("editFbReflection").value = liveMainReview;
-
-      const panel = document.getElementById("editFeedbackPanel");
-      panel.classList.remove("hidden");
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    };
-
-    document.getElementById("cancelFeedbackEditBtn").addEventListener("click", () => {
-      editingFeedbackId = null;
-      document.getElementById("editFeedbackPanel").classList.add("hidden");
-    });
-
-    document.getElementById("editFeedbackForm").addEventListener("submit", async (e) => {
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!editingFeedbackId) return;
-      const existing = feedbacks.find((item) => item.id === editingFeedbackId);
-      if (!existing) return;
+      const btn = document.getElementById("submitBtn");
+      const statusEl = document.getElementById("formStatus");
+      statusEl.textContent = "";
+      statusEl.classList.remove("error-msg");
 
-      const l1 = document.getElementById("editFbLevel1").value.trim();
-      const l2 = document.getElementById("editFbLevel2").value.trim();
-      const l3 = document.getElementById("editFbLevel3").value.trim();
-      const l4 = document.getElementById("editFbLevel4").value.trim();
-      const l5 = document.getElementById("editFbLevel5").value.trim();
-      const reflectionVal = document.getElementById("editFbReflection").value.trim();
+      const studentName = document.getElementById("stuNameInput").value.trim();
+      const studentCode = document.getElementById("stuCodeInput").value.trim().toUpperCase();
+      if (!studentName) {
+        statusEl.textContent = "Please enter a valid pre-registered Student Code first.";
+        statusEl.classList.add("error-msg");
+        return;
+      }
 
-      const updated = {
-        ...existing,
-        studentName: document.getElementById("editFbName").value.trim(),
-        studentCategory: resolveStudentCategory(existing),
-        course: document.getElementById("editFbCourse").value.trim(),
-        batch: document.getElementById("editFbBatch").value.trim(),
-        topic: document.getElementById("editFbTopic").value.trim(),
-        stars: Number(document.getElementById("editFbStars").value || 5),
-        level1: l1,
-        level2: l2,
-        level3: l3,
-        level4: l4,
-        level5: l5,
-        level1English: l1,
-        level2English: l2,
-        level3English: l3,
-        level4English: l4,
-        level5English: l5,
-        adminNote: document.getElementById("editFbAdminNote").value.trim(),
-        studentReflectionNote: reflectionVal,
-        manualReflectionOverride: Boolean(reflectionVal),
-        updatedAt: new Date().toISOString()
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+
+      const getChecked = (name) => {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : "";
+      };
+
+      const l1Raw = getChecked("level1");
+      const l2Raw = getChecked("level2");
+      const l3Raw = getChecked("level3");
+      const l4Raw = getChecked("level4");
+      const l5Raw = getChecked("level5");
+
+      const now = new Date();
+      const currentIsoDate = getLocalIsoDate(now);
+      const payload = {
+        studentCode,
+        studentName,
+        studentCategory: document.getElementById("stuCategoryInput").value.trim() || "ES Registered",
+        course: document.getElementById("courseInput").value.trim(),
+        batch: document.getElementById("batchInput").value.trim(),
+        photoUrl: matchedStudentPhoto || "",
+        date: currentIsoDate,
+        time: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }),
+        submittedAt: now.toLocaleString("en-IN"),
+        topic: document.getElementById("topicSelectOrInput").value.trim(),
+        level1: extractEnglishValue(l1Raw),
+        level2: extractEnglishValue(l2Raw),
+        level3: extractEnglishValue(l3Raw),
+        level4: extractEnglishValue(l4Raw),
+        level5: extractEnglishValue(l5Raw),
+        level1English: extractEnglishValue(l1Raw),
+        level2English: extractEnglishValue(l2Raw),
+        level3English: extractEnglishValue(l3Raw),
+        level4English: extractEnglishValue(l4Raw),
+        level5English: extractEnglishValue(l5Raw),
+        stars: Number(getChecked("stars") || 5),
+        publishedToDailyPost: false
       };
 
       try {
-        await setDoc(doc(db, "english_spur_feedbacks", editingFeedbackId), updated);
-        showStatus("recordStatus", `Updated feedback for ${updated.studentName}.`, false);
-        editingFeedbackId = null;
-        document.getElementById("editFeedbackPanel").classList.add("hidden");
+        await addDoc(collection(db, "english_spur_feedbacks"), payload);
+        document.getElementById("feedbackForm").classList.add("hidden");
+        document.getElementById("thankYouCard").classList.remove("hidden");
       } catch (err) {
-        showStatus("recordStatus", "Edit failed: " + err.message, true);
+        statusEl.textContent = "Submission failed: " + err.message;
+        statusEl.classList.add("error-msg");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Class Feedback";
       }
     });
 
-    window.unpublishFromDailyPost = async (fbId) => {
-      const fb = feedbacks.find((item) => item.id === fbId);
-      if (!fb) return;
-      try {
-        await setDoc(doc(db, "english_spur_feedbacks", fbId), {
-          ...fb,
-          publishedToDailyPost: false
-        });
-        showStatus("recordStatus", `Unpublished ${fb.studentName}'s card from Daily Post Portal.`, false);
-      } catch (err) {
-        showStatus("recordStatus", "Unpublish failed: " + err.message, true);
-      }
-    };
-
-    window.deleteFeedbackCard = async (fbId) => {
-      const fb = feedbacks.find((item) => item.id === fbId);
-      try {
-        if (editingFeedbackId === fbId) {
-          editingFeedbackId = null;
-          document.getElementById("editFeedbackPanel").classList.add("hidden");
-        }
-        await deleteDoc(doc(db, "english_spur_feedbacks", fbId));
-        showStatus("recordStatus", `Deleted feedback record${fb?.studentName ? ` for ${fb.studentName}` : ""}.`, false);
-      } catch (err) {
-        showStatus("recordStatus", "Delete failed: " + err.message, true);
-      }
-    };
-
-    function renderFeedbackCards() {
-      const list = getFilteredFeedbacks();
-      const container = document.getElementById("feedbackCardsContainer");
-      container.innerHTML = list.map((fb) => {
-        const stars = Number(fb.stars || 5);
-        const categoryText = resolveStudentCategory(fb);
-        const catTagClass = categoryText === "External Student" ? "draft-pill" : "published-pill";
-        const courseBatchClean = formatCourseAndBatchClean(fb.course, fb.batch);
-        const mainReviewText = getDefaultMainReview(fb);
-        const tenOptions = generateTenReviewOptions(fb);
-        const isPub = Boolean(fb.publishedToDailyPost);
-
-        return `
-          <div class="fb-card">
-            <div>
-              <div class="fb-card-header">
-                <div class="fb-student-info">
-                  <img class="fb-photo" src="${esc(fb.photoUrl || "logo.png")}" alt="${esc(fb.studentName || "")}" onerror="this.src='logo.png'" />
-                  <div>
-                    <strong>${esc(fb.studentName || "")}</strong> <span class="fb-meta">(${esc(fb.studentCode || "")})</span><span class="fb-cat-tag ${catTagClass}">${esc(categoryText)}</span><br />
-                    <span class="fb-course-sub">${esc(courseBatchClean)}</span>
-                  </div>
-                </div>
-                <span class="${isPub ? "published-pill" : "draft-pill"}">${isPub ? "PUBLISHED" : "NOT PUBLISHED"}</span>
-              </div>
-
-              <div class="fb-meta-row" style="margin-top:10px;">
-                <div><strong>Date &amp; Time:</strong> ${esc(fb.date || "")} | ${esc(fb.time || fb.submittedAt || "")}</div>
-                <div><strong>Topic:</strong> ${esc(fb.topic || "")}</div>
-                <div><strong>Rating:</strong> <span style="color:#f59e0b; font-weight:700;">${"★".repeat(stars)} (${stars}/5)</span></div>
-              </div>
-
-              <div class="fb-levels" style="margin-top:10px;">
-                <div><strong>Class Vibe:</strong> ${esc(fb.level1English || fb.level1 || "Today's class overall felt extraordinary to me.")}</div>
-                <div><strong>Topic Clarity:</strong> ${esc(fb.level2English || fb.level2 || "I understood today's topic very well.")}</div>
-                <div><strong>Mentor Support:</strong> ${esc(fb.level3English || fb.level3 || "Shovan Sir helped me wonderfully in class.")}</div>
-                <div><strong>Sharing Readiness:</strong> ${esc(fb.level4English || fb.level4 || "Yes, I can explain what I learned to others.")}</div>
-                <div><strong>System Experience:</strong> ${esc(fb.level5English || fb.level5 || "As a student, I really like English Spur's system.")}</div>
-              </div>
-
-              <div class="main-review-highlight">
-                <span class="main-review-badge">Main Review (Active for Publish)</span>
-                <textarea id="mainReviewBox_${fb.id}" class="main-review-textarea" rows="3">${esc(mainReviewText)}</textarea>
-              </div>
-
-              <div class="ten-options-box">
-                <div style="font-size:0.75rem; font-weight:700; color:var(--green-dark);">10 Ready Review Styles — Click "Use This" to set Main Review</div>
-                ${tenOptions.map((opt, idx) => `
-                  <div class="ten-option-row">
-                    <span class="ten-option-text"><strong>#${idx + 1}:</strong> ${esc(opt)}</span>
-                    <button type="button" class="btn-use" onclick="window.useReviewOption('${fb.id}', ${idx})">Use This</button>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-
-            <div style="margin-top:10px;">
-              <div class="field" style="margin-bottom:10px;">
-                <label>Admin Note / Comment for Daily Post</label>
-                <input type="text" id="adminNote_${fb.id}" value="${esc(fb.adminNote || "")}" placeholder="Write your remark for the 3rd Daily Post Portal..." />
-              </div>
-
-              <div class="action-btns" style="margin-bottom:8px;">
-                <button type="button" class="btn-outline" style="flex:1;" onclick="window.editFeedbackCard('${fb.id}')">Edit Feedback</button>
-                ${isPub ? `<button type="button" class="btn-warn-soft" style="flex:1;" onclick="window.unpublishFromDailyPost('${fb.id}')">Unpublish</button>` : ""}
-                <button type="button" class="btn-danger" onclick="window.deleteFeedbackCard('${fb.id}')">Delete</button>
-              </div>
-
-              <button type="button" class="btn-amber" style="width:100%;" onclick="window.publishToDailyPost('${fb.id}')">
-                ${isPub ? "Publish Updated Card to Daily Post Portal" : "Publish to Daily Post Portal"}
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.publishToDailyPost = async (fbId) => {
-      const fb = feedbacks.find((item) => item.id === fbId);
-      if (!fb) return;
-      const noteInput = document.getElementById("adminNote_" + fbId);
-      const reviewBox = document.getElementById("mainReviewBox_" + fbId);
-      const adminNote = noteInput ? noteInput.value.trim() : (fb.adminNote || "");
-      const selectedMainReview = reviewBox && reviewBox.value.trim()
-        ? normalizeBrand(reviewBox.value.trim())
-        : getDefaultMainReview(fb);
-
-      try {
-        await setDoc(doc(db, "english_spur_feedbacks", fbId), {
-          ...fb,
-          studentCategory: resolveStudentCategory(fb),
-          studentReflectionNote: selectedMainReview,
-          manualReflectionOverride: true,
-          adminNote,
-          publishedToDailyPost: true,
-          publishedAt: new Date().toISOString()
-        });
-        showStatus("recordStatus", `Published ${fb.studentName}'s card with selected Main Review.`, false);
-      } catch (err) {
-        showStatus("recordStatus", "Publish failed: " + err.message, true);
-      }
-    };
-
-    document.getElementById("exportCsvBtn").addEventListener("click", () => {
-      const rows = getFilteredFeedbacks();
-      const headers = ["Date", "Time", "StudentName", "StudentCode", "Category", "Course", "Batch", "Topic", "ClassVibe", "TopicClarity", "MentorSupport", "SharingReadiness", "SystemExperience", "MainReview", "Stars", "AdminNote", "Published"];
-      const csv = [
-        headers.join(","),
-        ...rows.map((r) => [
-          r.date || "",
-          r.time || "",
-          r.studentName || "",
-          r.studentCode || "",
-          resolveStudentCategory(r),
-          r.course || "",
-          r.batch || "",
-          r.topic || "",
-          r.level1English || r.level1 || "",
-          r.level2English || r.level2 || "",
-          r.level3English || r.level3 || "",
-          r.level4English || r.level4 || "",
-          r.level5English || r.level5 || "",
-          getDefaultMainReview(r),
-          r.stars || "",
-          r.adminNote || "",
-          r.publishedToDailyPost ? "Yes" : "No"
-        ].map((val) => `"${String(val).replace(/"/g, '""')}"`).join(","))
-      ].join("\n");
-
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "english-spur-feedback-cards.csv";
-      a.click();
-      URL.revokeObjectURL(url);
+    document.getElementById("submitAnotherBtn").addEventListener("click", () => {
+      document.getElementById("feedbackForm").reset();
+      updateLiveDateTime();
+      document.getElementById("previewStudentPhoto").src = "logo.png";
+      document.getElementById("thankYouCard").classList.add("hidden");
+      document.getElementById("feedbackForm").classList.remove("hidden");
     });
 
     function esc(str) {
