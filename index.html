@@ -20,7 +20,7 @@
       --shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
     }
 
-- {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -39,7 +39,7 @@
     .topbar {
       background: linear-gradient(135deg, #0b462a 0%, var(--green-dark) 52%, var(--green-main) 100%);
       color: #fff;
-      padding: 18px 24px 22px;
+      padding: 18px 24px 20px;
       box-shadow: var(--shadow);
       border-bottom: 3px solid var(--amber);
     }
@@ -160,7 +160,7 @@
       font-size: 1rem;
       font-weight: 700;
       color: var(--green-dark);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       overflow-wrap: anywhere;
     }
 
@@ -173,7 +173,7 @@
     }
 
     .field {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       min-width: 0;
     }
 
@@ -185,7 +185,7 @@
       margin-bottom: 5px;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       min-width: 0;
       padding: 10px 12px;
@@ -196,6 +196,12 @@
       color: var(--text);
     }
 
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.5;
+    }
+
     input[readonly] {
       background: #f1f5f9;
       color: #334155;
@@ -203,10 +209,16 @@
       font-weight: 600;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--green-main);
       box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.14);
+    }
+
+    .topic-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
     }
 
     .radio-group {
@@ -226,6 +238,7 @@
       cursor: pointer;
       font-size: 0.9rem;
       overflow-wrap: anywhere;
+      transition: 0.15s ease;
     }
 
     .radio-option:has(input:checked) {
@@ -271,6 +284,26 @@
     .star-pill input[type="radio"] {
       width: auto;
       accent-color: var(--amber);
+    }
+
+    .optional-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .optional-tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
     }
 
     .btn-submit {
@@ -412,7 +445,7 @@
         <img src="logo.png" alt="English Spur Logo" onerror="this.style.display='none'" />
         <div class="brand-info">
           <div class="brand-title">English Spur Online Training Academy</div>
-          <div class="brand-sub">Daily Class Feedback Portal </div>
+          <div class="brand-sub">Daily Class Feedback Portal — Mentor: শোভন কাপড়ী</div>
         </div>
       </div>
 
@@ -434,7 +467,7 @@
       <div class="section-title">Enter Your Student Code</div>
       <div class="field">
         <label class="lbl" for="stuCodeInput">Student Code (Auto-fills your profile &amp; photo)</label>
-        <input type="text" id="stuCodeInput" list="studentCodeList" placeholder="Type or pick your Student Code (e.g. ES-101)" required />
+        <input type="text" id="stuCodeInput" list="studentCodeList" placeholder="Type or pick your Student Code (e.g. ES2026-6260)" required />
         <datalist id="studentCodeList"></datalist>
         <div id="codeMatchStatus" class="status-msg"></div>
       </div>
@@ -445,10 +478,6 @@
           <div class="field" style="margin-bottom:0;">
             <label class="lbl" for="stuNameInput">Student Name</label>
             <input type="text" id="stuNameInput" placeholder="Auto-filled from code" readonly required />
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <label class="lbl" for="stuCategoryInput">Student Category</label>
-            <input type="text" id="stuCategoryInput" placeholder="Auto-filled from code" readonly required />
           </div>
           <div class="field" style="margin-bottom:0;">
             <label class="lbl" for="courseInput">Course Name</label>
@@ -472,8 +501,9 @@
 
       <div class="field">
         <label class="lbl" for="topicSelectOrInput">Today's Class Topic</label>
-        <input type="text" id="topicSelectOrInput" list="scheduledTopicsList" placeholder="Auto-filled or select scheduled topic" required />
+        <input type="text" id="topicSelectOrInput" list="scheduledTopicsList" placeholder="Auto-filled for your course & batch" required />
         <datalist id="scheduledTopicsList"></datalist>
+        <div id="topicMatchHint" class="topic-hint"></div>
       </div>
 
       <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;" />
@@ -496,13 +526,22 @@
       <div class="section-title">6. তুমি কতগুলো স্টার দেবে? (Star Rating)</div>
       <div id="starOptions" class="star-row field"></div>
 
+      <div class="optional-box">
+        <div class="section-title" style="margin-bottom:6px;">
+          7. তোমার নিজের কথা / মতামত লেখো (Your Personal Feedback)
+          <span class="optional-tag">Optional</span>
+        </div>
+        <label class="lbl" for="personalFeedbackInput">আজকের ক্লাস সম্পর্কে নিজের অনুভূতি ইংরেজিতে বা বাংলায় লিখতে পারো (না লিখলেও চলবে):</label>
+        <textarea id="personalFeedbackInput" placeholder="Write your own thoughts about today's class (optional)..."></textarea>
+      </div>
+
       <button type="submit" id="submitBtn" class="btn-submit">Submit Class Feedback</button>
       <div id="formStatus" class="status-msg"></div>
     </form>
 
     <div id="thankYouCard" class="card success-box hidden">
       <h2>ধন্যবাদ! Feedback Submitted</h2>
-      <p style="color:var(--muted); margin:8px 0 16px;">Your response has been saved in English with date and time.</p>
+      <p style="color:var(--muted); margin:8px 0 16px;">Your response has been saved successfully.</p>
       <button type="button" id="submitAnotherBtn" class="btn-submit" style="max-width:260px;">Submit Another Response</button>
     </div>
   </main>
@@ -513,9 +552,7 @@
       getFirestore,
       collection,
       addDoc,
-      onSnapshot,
-      query,
-      orderBy
+      onSnapshot
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -558,11 +595,14 @@
 
     let registeredStudents = [];
     let scheduledTopics = [];
+    let matchedStudent = null;
     let matchedStudentPhoto = "";
 
     const dateInput = document.getElementById("classDateInput");
     const dateDisplay = document.getElementById("classDateDisplay");
     const timeDisplay = document.getElementById("classTimeDisplay");
+    const topicField = document.getElementById("topicSelectOrInput");
+    const topicHintEl = document.getElementById("topicMatchHint");
 
     function getLocalIsoDate(d = new Date()) {
       const y = d.getFullYear();
@@ -578,6 +618,64 @@
       return `${day}-${m}-${y}`;
     }
 
+    function normalizeText(val) {
+      return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    // Format batch cleanly WITHOUT dash (e.g., "Batch 03" or "One-on-One")
+    function formatBatchNoDash(rawBatch, rawMode) {
+      const b = String(rawBatch || "").trim();
+      const m = String(rawMode || "").trim();
+      const combined = `${m} ${b}`.trim();
+
+      if (/one[\s-]*on[\s-]*one|1[\s-]*on[\s-]*1/i.test(combined)) {
+        return "One-on-One";
+      }
+
+      const numMatch = b.match(/^(?:batch\s*)?0*(\d+)$/i) || combined.match(/batch\s*0*(\d+)$/i);
+      if (numMatch) {
+        return `Batch ${numMatch[1].padStart(2, "0")}`;
+      }
+
+      const cleaned = b.replace(/[—–-]+/g, " ").replace(/\s+/g, " ").trim();
+      if (cleaned) {
+        return /^batch\b/i.test(cleaned) ? cleaned.replace(/^batch/i, "Batch") : `Batch ${cleaned}`;
+      }
+      return m.replace(/[—–-]+/g, " ").replace(/\s+/g, " ").trim() || "Batch";
+    }
+
+    // Extract canonical batch key so "03", "3", "Batch 03", "Batch 3" all resolve to "batch:3"
+    function getCanonicalBatchKey(rawBatch, rawMode) {
+      const b = normalizeText(rawBatch);
+      const m = normalizeText(rawMode);
+      const combined = `${m} ${b}`.trim();
+
+      if (!combined) return "";
+
+      if (combined.includes("one on one") || combined.includes("one-on-one") || combined.includes("1 on 1") || combined.includes("1-on-1")) {
+        return "one-on-one";
+      }
+
+      const numMatch = b.match(/^(?:batch|b)?[\s:#-]*0*(\d+)$/i) || combined.match(/(?:batch|b)[\s:#-]*0*(\d+)$/i);
+      if (numMatch) {
+        return `batch:${Number(numMatch[1])}`;
+      }
+
+      const clean = b.replace(/^batch[\s:#-]*/i, "").replace(/[—–-]+/g, " ").replace(/\s+/g, " ").trim();
+      return clean ? `text:${clean}` : "";
+    }
+
+    function getTopicBatchField(t) {
+      return t.batch ?? t.batchNo ?? t.batchNumber ?? t.batch_name ?? t.mode ?? "";
+    }
+
+    function isExactBatchMatch(studentObj, topicObj) {
+      if (!studentObj || !topicObj) return false;
+      const sKey = getCanonicalBatchKey(studentObj.batch, studentObj.mode);
+      const tKey = getCanonicalBatchKey(getTopicBatchField(topicObj), topicObj.mode);
+      return Boolean(sKey && tKey && sKey === tKey);
+    }
+
     function updateLiveDateTime() {
       const now = new Date();
       const prevIso = dateInput.value;
@@ -591,7 +689,7 @@
         hour12: true
       });
       if (prevIso && prevIso !== currentIso) {
-        refreshTopicSuggestions();
+        syncTopicForStudent(matchedStudent);
       }
     }
 
@@ -612,7 +710,7 @@
       registeredStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       const dl = document.getElementById("studentCodeList");
       dl.innerHTML = registeredStudents
-        .map((s) => `<option value="${esc(s.code)}">${esc(s.name)} — ${esc(s.category || "ES Registered")} — ${esc(s.course)}</option>`)
+        .map((s) => `<option value="${esc(s.code)}">${esc(s.name)} — ${esc(s.course)} (${esc(formatBatchNoDash(s.batch, s.mode))})</option>`)
         .join("");
       applyStudentCodeMatch();
     });
@@ -622,48 +720,67 @@
     function applyStudentCodeMatch() {
       const codeVal = document.getElementById("stuCodeInput").value.trim().toUpperCase();
       const statusEl = document.getElementById("codeMatchStatus");
-      const found = registeredStudents.find((s) => String(s.code || "").toUpperCase() === codeVal);
+      const found = registeredStudents.find((s) => String(s.code || "").trim().toUpperCase() === codeVal) || null;
+
+      matchedStudent = found;
 
       if (found) {
-        const categoryVal = found.category || "ES Registered";
         document.getElementById("stuNameInput").value = found.name || "";
-        document.getElementById("stuCategoryInput").value = categoryVal;
         document.getElementById("courseInput").value = found.course || "";
-        document.getElementById("batchInput").value = `${found.mode || "Batch"} — ${found.batch || ""}`.replace(/^ — | — $/g, "");
+        document.getElementById("batchInput").value = formatBatchNoDash(found.batch, found.mode);
         matchedStudentPhoto = found.photoUrl || "";
         document.getElementById("previewStudentPhoto").src = matchedStudentPhoto || "logo.png";
-        statusEl.textContent = `Code matched: ${found.name} (${categoryVal})`;
+        statusEl.textContent = `Code matched: ${found.name}`;
         statusEl.classList.remove("error-msg");
-        refreshTopicSuggestions();
+        syncTopicForStudent(found);
       } else {
         document.getElementById("stuNameInput").value = "";
-        document.getElementById("stuCategoryInput").value = "";
         document.getElementById("courseInput").value = "";
         document.getElementById("batchInput").value = "";
         matchedStudentPhoto = "";
         document.getElementById("previewStudentPhoto").src = "logo.png";
         statusEl.textContent = codeVal ? "Student code not found in pre-registered list." : "";
         statusEl.classList.toggle("error-msg", Boolean(codeVal));
+        syncTopicForStudent(null);
       }
     }
 
-    onSnapshot(query(collection(db, "english_spur_topics"), orderBy("date", "desc")), (snap) => {
+    onSnapshot(collection(db, "english_spur_topics"), (snap) => {
       scheduledTopics = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      refreshTopicSuggestions();
+      syncTopicForStudent(matchedStudent);
     });
 
-    function refreshTopicSuggestions() {
-      const selDate = dateInput.value;
-      const selCourse = document.getElementById("courseInput").value;
-      const matching = scheduledTopics.filter((t) =>
-        (!selDate || t.date === selDate) || (selCourse && t.course === selCourse)
-      );
-      const list = matching.length ? matching : scheduledTopics;
+    function syncTopicForStudent(studentObj) {
       const dl = document.getElementById("scheduledTopicsList");
-      dl.innerHTML = list.map((t) => `<option value="${esc(t.topic)}">${esc(t.date)} — ${esc(t.course)}</option>`).join("");
-      const exactToday = scheduledTopics.find((t) => t.date === selDate && (!selCourse || t.course === selCourse));
-      if (exactToday) {
-        document.getElementById("topicSelectOrInput").value = exactToday.topic;
+      const selDate = String(dateInput.value || "").trim();
+
+      if (!studentObj) {
+        dl.innerHTML = "";
+        topicField.value = "";
+        topicHintEl.textContent = "";
+        return;
+      }
+
+      const selCourse = normalizeText(studentObj.course);
+      const cleanBatchLabel = formatBatchNoDash(studentObj.batch, studentObj.mode);
+
+      // Strict match: Date + Course + Batch
+      const exactMatches = scheduledTopics.filter((t) => {
+        const tDate = String(t.date || "").trim();
+        const tCourse = normalizeText(t.course);
+        return tDate === selDate && tCourse === selCourse && isExactBatchMatch(studentObj, t);
+      });
+
+      dl.innerHTML = exactMatches
+        .map((t) => `<option value="${esc(t.topic)}">${esc(t.date)} — ${esc(t.course)} (${esc(cleanBatchLabel)})</option>`)
+        .join("");
+
+      if (exactMatches.length > 0) {
+        topicField.value = exactMatches[0].topic || "";
+        topicHintEl.textContent = `Auto-matched for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}`;
+      } else {
+        topicField.value = "";
+        topicHintEl.textContent = `No scheduled topic found yet for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}. You can type it manually.`;
       }
     }
 
@@ -730,15 +847,17 @@
       const l3Raw = getChecked("level3");
       const l4Raw = getChecked("level4");
       const l5Raw = getChecked("level5");
+      const personalNote = document.getElementById("personalFeedbackInput").value.trim();
 
       const now = new Date();
       const currentIsoDate = getLocalIsoDate(now);
+      const cleanBatch = formatBatchNoDash(matchedStudent?.batch, matchedStudent?.mode);
+
       const payload = {
         studentCode,
         studentName,
-        studentCategory: document.getElementById("stuCategoryInput").value.trim() || "ES Registered",
         course: document.getElementById("courseInput").value.trim(),
-        batch: document.getElementById("batchInput").value.trim(),
+        batch: cleanBatch,
         photoUrl: matchedStudentPhoto || "",
         date: currentIsoDate,
         time: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }),
@@ -754,6 +873,8 @@
         level3English: extractEnglishValue(l3Raw),
         level4English: extractEnglishValue(l4Raw),
         level5English: extractEnglishValue(l5Raw),
+        personalFeedback: personalNote,
+        studentReflectionNote: personalNote,
         stars: Number(getChecked("stars") || 5),
         publishedToDailyPost: false
       };
@@ -773,6 +894,9 @@
 
     document.getElementById("submitAnotherBtn").addEventListener("click", () => {
       document.getElementById("feedbackForm").reset();
+      matchedStudent = null;
+      matchedStudentPhoto = "";
+      topicHintEl.textContent = "";
       updateLiveDateTime();
       document.getElementById("previewStudentPhoto").src = "logo.png";
       document.getElementById("thankYouCard").classList.add("hidden");
