@@ -185,6 +185,12 @@
       margin-bottom: 5px;
     }
 
+    .code-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
     input, select, textarea {
       width: 100%;
       min-width: 0;
@@ -200,6 +206,25 @@
       text-transform: uppercase;
       font-weight: 600;
       letter-spacing: 0.4px;
+      flex: 1;
+    }
+
+    .btn-verify-code {
+      background: var(--green-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 0 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: 0.15s ease;
+    }
+
+    .btn-verify-code:hover {
+      background: var(--green-main);
     }
 
     textarea {
@@ -331,14 +356,19 @@
     }
 
     .status-msg {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--green-dark);
       overflow-wrap: anywhere;
     }
 
-    .error-msg {
+    .status-msg.info-msg {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .status-msg.error-msg {
       color: var(--danger);
     }
 
@@ -472,9 +502,12 @@
     <form id="feedbackForm" class="card">
       <div class="section-title">Enter Your Student Code</div>
       <div class="field">
-        <label class="lbl" for="stuCodeInput">Student Code (Type in CAPITAL letters)</label>
-        <input type="text" id="stuCodeInput" placeholder="ENTER YOUR STUDENT CODE" autocomplete="off" required />
-        <div id="codeMatchStatus" class="status-msg"></div>
+        <label class="lbl" for="stuCodeInput">Student Code (Type your full Student Code)</label>
+        <div class="code-input-row">
+          <input type="text" id="stuCodeInput" placeholder="ENTER YOUR FULL STUDENT CODE (e.g. ES2026-6260)" autocomplete="off" required />
+          <button type="button" id="verifyCodeBtn" class="btn-verify-code">Verify</button>
+        </div>
+        <div id="codeMatchStatus" class="status-msg info-msg"></div>
       </div>
 
       <div class="profile-banner">
@@ -535,7 +568,7 @@
           7. তোমার নিজের কথা / মতামত লেখো (Your Personal Feedback)
           <span class="optional-tag">Optional</span>
         </div>
-        <label class="lbl" for="personalFeedbackInput">আজকের ক্লাস সম্পর্কে নিজের অনুভূতি ইংরেজিতে বা বাংলায় লিখতে পারো:</label>
+        <label class="lbl" for="personalFeedbackInput">আজকের ক্লাস সম্পর্কে নিজের অনুভূতি ইংরেজিতে বা বাংলায় লিখতে পারো :</label>
         <textarea id="personalFeedbackInput" placeholder="Write your own thoughts about today's class (optional)..."></textarea>
       </div>
 
@@ -603,6 +636,7 @@
     let matchedStudentPhoto = "";
 
     const stuCodeInput = document.getElementById("stuCodeInput");
+    const verifyCodeBtn = document.getElementById("verifyCodeBtn");
     const dateInput = document.getElementById("classDateInput");
     const dateDisplay = document.getElementById("classDateDisplay");
     const timeDisplay = document.getElementById("classTimeDisplay");
@@ -711,9 +745,11 @@
 
     onSnapshot(collection(db, "english_spur_students"), (snap) => {
       registeredStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      applyStudentCodeMatch();
+      applyStudentCodeMatch(false);
     });
 
+    // While typing: convert to CAPITAL and auto-fill immediately if full code matches,
+    // without showing any red error message mid-typing.
     stuCodeInput.addEventListener("input", () => {
       const start = stuCodeInput.selectionStart;
       const end = stuCodeInput.selectionEnd;
@@ -724,10 +760,28 @@
           stuCodeInput.setSelectionRange(start, end);
         }
       }
-      applyStudentCodeMatch();
+      applyStudentCodeMatch(false);
     });
 
-    function applyStudentCodeMatch() {
+    // Show error only after the user finishes typing (on blur, Enter, or Verify click)
+    stuCodeInput.addEventListener("blur", () => {
+      if (stuCodeInput.value.trim()) {
+        applyStudentCodeMatch(true);
+      }
+    });
+
+    stuCodeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyStudentCodeMatch(true);
+      }
+    });
+
+    verifyCodeBtn.addEventListener("click", () => {
+      applyStudentCodeMatch(true);
+    });
+
+    function applyStudentCodeMatch(showErrorIfNotFound = false) {
       const codeVal = stuCodeInput.value.trim().toUpperCase();
       const statusEl = document.getElementById("codeMatchStatus");
       const found = registeredStudents.find((s) => String(s.code || "").trim().toUpperCase() === codeVal) || null;
@@ -741,7 +795,7 @@
         matchedStudentPhoto = found.photoUrl || "";
         document.getElementById("previewStudentPhoto").src = matchedStudentPhoto || "logo.png";
         statusEl.textContent = `Code matched: ${found.name}`;
-        statusEl.classList.remove("error-msg");
+        statusEl.classList.remove("error-msg", "info-msg");
         syncTopicForStudent(found);
       } else {
         document.getElementById("stuNameInput").value = "";
@@ -749,8 +803,19 @@
         document.getElementById("batchInput").value = "";
         matchedStudentPhoto = "";
         document.getElementById("previewStudentPhoto").src = "logo.png";
-        statusEl.textContent = codeVal ? "Student code not found. Please check your code." : "";
-        statusEl.classList.toggle("error-msg", Boolean(codeVal));
+
+        if (!codeVal) {
+          statusEl.textContent = "";
+          statusEl.classList.remove("error-msg", "info-msg");
+        } else if (showErrorIfNotFound) {
+          statusEl.textContent = "Student code not found. Please check your full code and try again.";
+          statusEl.classList.remove("info-msg");
+          statusEl.classList.add("error-msg");
+        } else {
+          statusEl.textContent = "Keep typing your full Student Code...";
+          statusEl.classList.remove("error-msg");
+          statusEl.classList.add("info-msg");
+        }
         syncTopicForStudent(null);
       }
     }
@@ -829,11 +894,14 @@
       statusEl.textContent = "";
       statusEl.classList.remove("error-msg");
 
+      applyStudentCodeMatch(true);
+
       const studentName = document.getElementById("stuNameInput").value.trim();
       const studentCode = stuCodeInput.value.trim().toUpperCase();
       if (!studentName) {
         statusEl.textContent = "Please enter a valid pre-registered Student Code first.";
         statusEl.classList.add("error-msg");
+        stuCodeInput.focus();
         return;
       }
 
@@ -907,6 +975,7 @@
       matchedStudent = null;
       matchedStudentPhoto = "";
       topicHintEl.textContent = "";
+      document.getElementById("codeMatchStatus").textContent = "";
       updateLiveDateTime();
       document.getElementById("previewStudentPhoto").src = "logo.png";
       document.getElementById("thankYouCard").classList.add("hidden");
