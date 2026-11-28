@@ -196,6 +196,12 @@
       color: var(--text);
     }
 
+    #stuCodeInput {
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
     textarea {
       resize: vertical;
       min-height: 92px;
@@ -445,7 +451,7 @@
         <img src="logo.png" alt="English Spur Logo" onerror="this.style.display='none'" />
         <div class="brand-info">
           <div class="brand-title">English Spur Online Training Academy</div>
-          <div class="brand-sub">Daily Class Feedback Portal — Mentor: শোভন কাপড়ী</div>
+          <div class="brand-sub">Daily Class Feedback Portal — Mentor: Shovan Kapri</div>
         </div>
       </div>
 
@@ -466,9 +472,8 @@
     <form id="feedbackForm" class="card">
       <div class="section-title">Enter Your Student Code</div>
       <div class="field">
-        <label class="lbl" for="stuCodeInput">Student Code (Auto-fills your profile &amp; photo)</label>
-        <input type="text" id="stuCodeInput" list="studentCodeList" placeholder="Type or pick your Student Code (e.g. ES2026-6260)" required />
-        <datalist id="studentCodeList"></datalist>
+        <label class="lbl" for="stuCodeInput">Student Code (Type in CAPITAL letters)</label>
+        <input type="text" id="stuCodeInput" placeholder="ENTER YOUR STUDENT CODE" autocomplete="off" required />
         <div id="codeMatchStatus" class="status-msg"></div>
       </div>
 
@@ -500,9 +505,8 @@
       </div>
 
       <div class="field">
-        <label class="lbl" for="topicSelectOrInput">Today's Class Topic</label>
-        <input type="text" id="topicSelectOrInput" list="scheduledTopicsList" placeholder="Auto-filled for your course & batch" required />
-        <datalist id="scheduledTopicsList"></datalist>
+        <label class="lbl" for="topicSelectOrInput">Today's Class Topic (Auto-set from Admin)</label>
+        <input type="text" id="topicSelectOrInput" placeholder="Auto-filled from Admin scheduler" readonly required />
         <div id="topicMatchHint" class="topic-hint"></div>
       </div>
 
@@ -598,6 +602,7 @@
     let matchedStudent = null;
     let matchedStudentPhoto = "";
 
+    const stuCodeInput = document.getElementById("stuCodeInput");
     const dateInput = document.getElementById("classDateInput");
     const dateDisplay = document.getElementById("classDateDisplay");
     const timeDisplay = document.getElementById("classTimeDisplay");
@@ -622,7 +627,6 @@
       return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
     }
 
-    // Format batch cleanly WITHOUT dash (e.g., "Batch 03" or "One-on-One")
     function formatBatchNoDash(rawBatch, rawMode) {
       const b = String(rawBatch || "").trim();
       const m = String(rawMode || "").trim();
@@ -644,7 +648,6 @@
       return m.replace(/[—–-]+/g, " ").replace(/\s+/g, " ").trim() || "Batch";
     }
 
-    // Extract canonical batch key so "03", "3", "Batch 03", "Batch 3" all resolve to "batch:3"
     function getCanonicalBatchKey(rawBatch, rawMode) {
       const b = normalizeText(rawBatch);
       const m = normalizeText(rawMode);
@@ -708,17 +711,24 @@
 
     onSnapshot(collection(db, "english_spur_students"), (snap) => {
       registeredStudents = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      const dl = document.getElementById("studentCodeList");
-      dl.innerHTML = registeredStudents
-        .map((s) => `<option value="${esc(s.code)}">${esc(s.name)} — ${esc(s.course)} (${esc(formatBatchNoDash(s.batch, s.mode))})</option>`)
-        .join("");
       applyStudentCodeMatch();
     });
 
-    document.getElementById("stuCodeInput").addEventListener("input", applyStudentCodeMatch);
+    stuCodeInput.addEventListener("input", () => {
+      const start = stuCodeInput.selectionStart;
+      const end = stuCodeInput.selectionEnd;
+      const upper = stuCodeInput.value.toUpperCase();
+      if (stuCodeInput.value !== upper) {
+        stuCodeInput.value = upper;
+        if (typeof start === "number" && typeof end === "number") {
+          stuCodeInput.setSelectionRange(start, end);
+        }
+      }
+      applyStudentCodeMatch();
+    });
 
     function applyStudentCodeMatch() {
-      const codeVal = document.getElementById("stuCodeInput").value.trim().toUpperCase();
+      const codeVal = stuCodeInput.value.trim().toUpperCase();
       const statusEl = document.getElementById("codeMatchStatus");
       const found = registeredStudents.find((s) => String(s.code || "").trim().toUpperCase() === codeVal) || null;
 
@@ -739,7 +749,7 @@
         document.getElementById("batchInput").value = "";
         matchedStudentPhoto = "";
         document.getElementById("previewStudentPhoto").src = "logo.png";
-        statusEl.textContent = codeVal ? "Student code not found in pre-registered list." : "";
+        statusEl.textContent = codeVal ? "Student code not found. Please check your code." : "";
         statusEl.classList.toggle("error-msg", Boolean(codeVal));
         syncTopicForStudent(null);
       }
@@ -751,11 +761,9 @@
     });
 
     function syncTopicForStudent(studentObj) {
-      const dl = document.getElementById("scheduledTopicsList");
       const selDate = String(dateInput.value || "").trim();
 
       if (!studentObj) {
-        dl.innerHTML = "";
         topicField.value = "";
         topicHintEl.textContent = "";
         return;
@@ -764,23 +772,18 @@
       const selCourse = normalizeText(studentObj.course);
       const cleanBatchLabel = formatBatchNoDash(studentObj.batch, studentObj.mode);
 
-      // Strict match: Date + Course + Batch
       const exactMatches = scheduledTopics.filter((t) => {
         const tDate = String(t.date || "").trim();
         const tCourse = normalizeText(t.course);
         return tDate === selDate && tCourse === selCourse && isExactBatchMatch(studentObj, t);
       });
 
-      dl.innerHTML = exactMatches
-        .map((t) => `<option value="${esc(t.topic)}">${esc(t.date)} — ${esc(t.course)} (${esc(cleanBatchLabel)})</option>`)
-        .join("");
-
       if (exactMatches.length > 0) {
         topicField.value = exactMatches[0].topic || "";
-        topicHintEl.textContent = `Auto-matched for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}`;
+        topicHintEl.textContent = `Auto-set from Admin for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}`;
       } else {
         topicField.value = "";
-        topicHintEl.textContent = `No scheduled topic found yet for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}. You can type it manually.`;
+        topicHintEl.textContent = `No topic scheduled in Admin yet for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}.`;
       }
     }
 
@@ -827,9 +830,16 @@
       statusEl.classList.remove("error-msg");
 
       const studentName = document.getElementById("stuNameInput").value.trim();
-      const studentCode = document.getElementById("stuCodeInput").value.trim().toUpperCase();
+      const studentCode = stuCodeInput.value.trim().toUpperCase();
       if (!studentName) {
         statusEl.textContent = "Please enter a valid pre-registered Student Code first.";
+        statusEl.classList.add("error-msg");
+        return;
+      }
+
+      const topicVal = topicField.value.trim();
+      if (!topicVal) {
+        statusEl.textContent = "Today's topic is not set in Admin yet for your course and batch.";
         statusEl.classList.add("error-msg");
         return;
       }
@@ -862,7 +872,7 @@
         date: currentIsoDate,
         time: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }),
         submittedAt: now.toLocaleString("en-IN"),
-        topic: document.getElementById("topicSelectOrInput").value.trim(),
+        topic: topicVal,
         level1: extractEnglishValue(l1Raw),
         level2: extractEnglishValue(l2Raw),
         level3: extractEnglishValue(l3Raw),
