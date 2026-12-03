@@ -202,6 +202,18 @@
       color: var(--text);
     }
 
+    #classDateInput {
+      font-weight: 600;
+      cursor: pointer;
+      border-color: var(--green-main);
+    }
+
+    .date-sub-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
     #stuCodeInput {
       text-transform: uppercase;
       font-weight: 600;
@@ -526,9 +538,9 @@
             <input type="text" id="batchInput" placeholder="Auto-filled from code" readonly required />
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label class="lbl" for="classDateDisplay">Class Date (Auto)</label>
-            <input type="text" id="classDateDisplay" readonly required />
-            <input type="hidden" id="classDateInput" />
+            <label class="lbl" for="classDateInput">Class Date (Today / Previous Date)</label>
+            <input type="date" id="classDateInput" required />
+            <div class="date-sub-hint">আগের দিনের ফিডব্যাক দিতে চাইলে তারিখ পরিবর্তন করুন</div>
           </div>
           <div class="field" style="margin-bottom:0;">
             <label class="lbl" for="classTimeDisplay">Current Time (Auto)</label>
@@ -538,7 +550,7 @@
       </div>
 
       <div class="field">
-        <label class="lbl" for="topicSelectOrInput">Today's Class Topic (Auto-set from Admin)</label>
+        <label class="lbl" for="topicSelectOrInput">Selected Date's Class Topic (Auto-set from Admin)</label>
         <input type="text" id="topicSelectOrInput" placeholder="Auto-filled from Admin scheduler" readonly required />
         <div id="topicMatchHint" class="topic-hint"></div>
       </div>
@@ -638,7 +650,6 @@
     const stuCodeInput = document.getElementById("stuCodeInput");
     const verifyCodeBtn = document.getElementById("verifyCodeBtn");
     const dateInput = document.getElementById("classDateInput");
-    const dateDisplay = document.getElementById("classDateDisplay");
     const timeDisplay = document.getElementById("classTimeDisplay");
     const topicField = document.getElementById("topicSelectOrInput");
     const topicHintEl = document.getElementById("topicMatchHint");
@@ -650,11 +661,10 @@
       return `${y}-${m}-${day}`;
     }
 
-    function getLocalFormattedDate(d = new Date()) {
-      const day = String(d.getDate()).padStart(2, "0");
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const y = d.getFullYear();
-      return `${day}-${m}-${y}`;
+    function formatIsoToDisplay(isoStr) {
+      if (!isoStr || !isoStr.includes("-")) return isoStr || "";
+      const [y, m, d] = isoStr.split("-");
+      return `${d}-${m}-${y}`;
     }
 
     function normalizeText(val) {
@@ -713,25 +723,38 @@
       return Boolean(sKey && tKey && sKey === tKey);
     }
 
-    function updateLiveDateTime() {
+    function initDefaultDate() {
+      const todayIso = getLocalIsoDate(new Date());
+      dateInput.value = todayIso;
+      dateInput.max = todayIso; // Future date selection prevented
+    }
+
+    function updateLiveTime() {
       const now = new Date();
-      const prevIso = dateInput.value;
-      const currentIso = getLocalIsoDate(now);
-      dateInput.value = currentIso;
-      dateDisplay.value = getLocalFormattedDate(now);
+      const todayIso = getLocalIsoDate(now);
+      if (dateInput.max !== todayIso) {
+        dateInput.max = todayIso;
+      }
       timeDisplay.value = now.toLocaleTimeString("en-IN", {
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
         hour12: true
       });
-      if (prevIso && prevIso !== currentIso) {
-        syncTopicForStudent(matchedStudent);
-      }
     }
 
-    updateLiveDateTime();
-    setInterval(updateLiveDateTime, 1000);
+    initDefaultDate();
+    updateLiveTime();
+    setInterval(updateLiveTime, 1000);
+
+    // Sync topic immediately when student picks a back date (or returns to today)
+    dateInput.addEventListener("change", () => {
+      const todayIso = getLocalIsoDate(new Date());
+      if (dateInput.value > todayIso) {
+        dateInput.value = todayIso;
+      }
+      syncTopicForStudent(matchedStudent);
+    });
 
     renderLevelRadios(FALLBACK_TEMPLATE);
 
@@ -748,8 +771,6 @@
       applyStudentCodeMatch(false);
     });
 
-    // While typing: convert to CAPITAL and auto-fill immediately if full code matches,
-    // without showing any red error message mid-typing.
     stuCodeInput.addEventListener("input", () => {
       const start = stuCodeInput.selectionStart;
       const end = stuCodeInput.selectionEnd;
@@ -763,7 +784,6 @@
       applyStudentCodeMatch(false);
     });
 
-    // Show error only after the user finishes typing (on blur, Enter, or Verify click)
     stuCodeInput.addEventListener("blur", () => {
       if (stuCodeInput.value.trim()) {
         applyStudentCodeMatch(true);
@@ -834,8 +854,15 @@
         return;
       }
 
+      if (!selDate) {
+        topicField.value = "";
+        topicHintEl.textContent = "Please select a valid class date.";
+        return;
+      }
+
       const selCourse = normalizeText(studentObj.course);
       const cleanBatchLabel = formatBatchNoDash(studentObj.batch, studentObj.mode);
+      const displayDateStr = formatIsoToDisplay(selDate);
 
       const exactMatches = scheduledTopics.filter((t) => {
         const tDate = String(t.date || "").trim();
@@ -845,10 +872,10 @@
 
       if (exactMatches.length > 0) {
         topicField.value = exactMatches[0].topic || "";
-        topicHintEl.textContent = `Auto-set from Admin for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}`;
+        topicHintEl.textContent = `Auto-set from Admin for ${studentObj.course} (${cleanBatchLabel}) on ${displayDateStr}`;
       } else {
         topicField.value = "";
-        topicHintEl.textContent = `No topic scheduled in Admin yet for ${studentObj.course} (${cleanBatchLabel}) on ${dateDisplay.value}.`;
+        topicHintEl.textContent = `No topic scheduled in Admin yet for ${studentObj.course} (${cleanBatchLabel}) on ${displayDateStr}.`;
       }
     }
 
@@ -905,9 +932,18 @@
         return;
       }
 
+      const selectedDate = String(dateInput.value || "").trim();
+      const todayIso = getLocalIsoDate(new Date());
+      if (!selectedDate || selectedDate > todayIso) {
+        statusEl.textContent = "Please select today's date or a valid previous class date.";
+        statusEl.classList.add("error-msg");
+        dateInput.focus();
+        return;
+      }
+
       const topicVal = topicField.value.trim();
       if (!topicVal) {
-        statusEl.textContent = "Today's topic is not set in Admin yet for your course and batch.";
+        statusEl.textContent = "No class topic found in Admin for your selected date, course, and batch.";
         statusEl.classList.add("error-msg");
         return;
       }
@@ -928,7 +964,6 @@
       const personalNote = document.getElementById("personalFeedbackInput").value.trim();
 
       const now = new Date();
-      const currentIsoDate = getLocalIsoDate(now);
       const cleanBatch = formatBatchNoDash(matchedStudent?.batch, matchedStudent?.mode);
 
       const payload = {
@@ -937,7 +972,7 @@
         course: document.getElementById("courseInput").value.trim(),
         batch: cleanBatch,
         photoUrl: matchedStudentPhoto || "",
-        date: currentIsoDate,
+        date: selectedDate,
         time: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }),
         submittedAt: now.toLocaleString("en-IN"),
         topic: topicVal,
@@ -976,7 +1011,8 @@
       matchedStudentPhoto = "";
       topicHintEl.textContent = "";
       document.getElementById("codeMatchStatus").textContent = "";
-      updateLiveDateTime();
+      initDefaultDate();
+      updateLiveTime();
       document.getElementById("previewStudentPhoto").src = "logo.png";
       document.getElementById("thankYouCard").classList.add("hidden");
       document.getElementById("feedbackForm").classList.remove("hidden");
